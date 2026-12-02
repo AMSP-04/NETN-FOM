@@ -9,7 +9,7 @@
         <copyright/>
         <purpose></purpose>
         <applicationDomain>Simulation, Training</applicationDomain>
-        <description>The NATO Education and Training Network Synthetic Environment module (NETN-SE) provides a standard way to exchange simulation data for objects in the synthetic environment other than simulated entities such as `Platform` or `AggregateEntity` objects.</description>
+        <description>The NATO Education and Training Network Synthetic Environment (NETN-SE) module provides a standard way to exchange simulation data for objects in the synthetic environment other than simulated entities such as `Platform` or `AggregateEntity` objects (which are handled in NETN-ENTITY).</description>
         <useLimitation></useLimitation>
         <useHistory>v1.0 - Developed by MSG-163 for NETN FOM v3.0</useHistory>
         <useHistory noteReferences="netn-se_changelog_1">v2.0 - Developed by MSG-191 for NETN FOM v4.0</useHistory>
@@ -91,7 +91,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Optional. Specifies if the EnvironmentObject is considered active in the simulation. An inactive object should not affect other simulation models. The default value is 1 (Active).</semantics>
+                    <semantics>Optional. Specifies if the `EnvironmentObject` is considered active in the simulation. An inactive object should not affect other simulation models. The default value is 1 (Active).</semantics>
                 </attribute>
                 <attribute>
                     <name>DamageState</name>
@@ -103,7 +103,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Optional. The damage state of an EnvironmentObject. The default value is 0 (NoDamage).</semantics>
+                    <semantics>Optional. The damage state of an `EnvironmentObject`. The default value is 0 (NoDamage).</semantics>
                 </attribute>
                 <attribute>
                     <name>Comment</name>
@@ -127,7 +127,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Optional. Reference to the host object. Required when using Breach/Burst objects.</semantics>
+                    <semantics>Optional. Reference to the host object. Required when using NETN-SE `ArealBreach` or RPR-SE `BreachObject` and `BurstPointObject`.</semantics>
                 </attribute>
                 <objectClass>
                     <name>PointObject</name>
@@ -148,7 +148,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                     <objectClass>
                         <name>Checkpoint</name>
                         <sharing>PublishSubscribe</sharing>
-                        <semantics>A CheckPoint defines a location where simulated entities' ground movement should stop and wait a specified time before continuing their route.</semantics>
+                        <semantics>A `Checkpoint` defines a location where simulated entities' ground movement should stop and wait for a specified time before continuing their route.</semantics>
                         <attribute>
                             <name>DelayTime</name>
                             <dataType>TimeMillisecondInt64</dataType>
@@ -159,13 +159,13 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                             <sharing>PublishSubscribe</sharing>
                             <transportation>HLAreliable</transportation>
                             <order>Receive</order>
-                            <semantics>Required. The time that an entity shall wait at the checkpoint before passing. The time is a nominal value; models can use this for modifying delay time for different types of entities, e.g. add or subtract a value or multiply with a factor dependent on the simulation entity type.</semantics>
+                            <semantics>Required. The time that an entity shall wait at the checkpoint before passing. The time is a nominal value; models can use this for modifying the delay time for different types of entities, e.g., add or subtract a value, or multiply by a factor dependent on the simulation entity type.</semantics>
                         </attribute>
                     </objectClass>
                     <objectClass>
                         <name>ObservationPost</name>
                         <sharing>PublishSubscribe</sharing>
-                        <semantics>A ObservationPost defines a location where a simulated entity can observe an area.</semantics>
+                        <semantics>An `ObservationPost` defines a location where a simulated entity can observe an area.</semantics>
                         <attribute>
                             <name>Operator</name>
                             <dataType>UUID</dataType>
@@ -195,7 +195,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                 <objectClass>
                     <name>LinearObject</name>
                     <sharing>Subscribe</sharing>
-                    <semantics>A synthetic environment object that has size and an orientation and is geometrically anchored to the terrain with one point.</semantics>
+                    <semantics>A synthetic environment object that has a size and an orientation and is geometrically anchored to the terrain with one point.</semantics>
                     <attribute>
                         <name>Points</name>
                         <dataType>LocationStructArray</dataType>
@@ -206,7 +206,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Required. A path with at least 2 locations.</semantics>
+                        <semantics>Required. A path with at least two locations.</semantics>
                     </attribute>
                 </objectClass>
                 <objectClass>
@@ -214,17 +214,17 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                     <objectClass>
                         <name>ArealBreach</name>
                         <sharing>PublishSubscribe</sharing>
-                        <semantics>A cleared area within an obstacle allows simulated entities to move through the obstacle.</semantics>
+                        <semantics>A cleared area within an obstacle that allows simulated entities to move through the obstacle.</semantics>
                     </objectClass>
                     <objectClass>
                         <name>MinefieldObject</name>
                         <sharing>PublishSubscribe</sharing>
-                        <semantics>A mine, mine weapon, mine row, mine strip, mine lane, mine marker or minefield, defined as an areal environment object.</semantics>
+                        <semantics>A mine, mine weapon, mine row, mine strip, mine lane, mine marker, or minefield, defined as an areal environment object.</semantics>
                     </objectClass>
                     <objectClass>
                         <name>OtherArealObject</name>
                         <sharing>PublishSubscribe</sharing>
-                        <semantics>Areal objects other than Minefield objects.</semantics>
+                        <semantics>Areal objects other than minefield objects.</semantics>
                     </objectClass>
                 </objectClass>
             </objectClass>
@@ -246,7 +246,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                         <parameter>
                             <name>TaskParameters</name>
                             <dataType>CreateBreachTaskStruct</dataType>
-                            <semantics>Required: Task parameters.</semantics>
+                            <semantics>Required. Task parameters.</semantics>
                         </parameter>
                     </interactionClass>
                     <interactionClass>
@@ -258,7 +258,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                         <parameter>
                             <name>TaskParameters</name>
                             <dataType>EstablishCheckpointTaskStruct</dataType>
-                            <semantics>Required: Task parameters.</semantics>
+                            <semantics>Required. Task parameters.</semantics>
                         </parameter>
                     </interactionClass>
                     <interactionClass>
@@ -266,11 +266,11 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Requests a simulated entity to lay a minefield within a specified area and amount of mines.</semantics>
+                        <semantics>Requests a simulated entity to lay a minefield within a specified area and number of mines.</semantics>
                         <parameter>
                             <name>TaskParameters</name>
                             <dataType>LayMinefieldTaskStruct</dataType>
-                            <semantics>Required: Task parameters.</semantics>
+                            <semantics>Required. Task parameters.</semantics>
                         </parameter>
                     </interactionClass>
                     <interactionClass>
@@ -278,11 +278,11 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Requests a simulated entity to create an obstacle within the given area. The tasked entity should be within a certain distance (tolerance specified in the federation agreement) of one of the points of the geometry.</semantics>
+                        <semantics>Requests a simulated entity to create an obstacle within the given `Area`. The tasked entity should be within a certain distance (tolerance specified in the federation agreement) of one of the points of the area.</semantics>
                         <parameter>
                             <name>TaskParameters</name>
                             <dataType>CreateObstacleTaskStruct</dataType>
-                            <semantics>Required: Task parameters.</semantics>
+                            <semantics>Required. Task parameters.</semantics>
                         </parameter>
                     </interactionClass>
                     <interactionClass>
@@ -294,7 +294,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                         <parameter>
                             <name>TaskParameters</name>
                             <dataType>ClearEngineeringTaskStruct</dataType>
-                            <semantics>Required: Task parameters.</semantics>
+                            <semantics>Required. Task parameters.</semantics>
                         </parameter>
                     </interactionClass>
                     <interactionClass>
@@ -302,7 +302,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Requests a simulated entity to establish a observation post.</semantics>
+                        <semantics>Requests a simulated entity to establish an observation post.</semantics>
                         <parameter>
                             <name>TaskParameters</name>
                             <dataType>EstablishObservationPostTaskStruct</dataType>
@@ -318,7 +318,7 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
             <enumeratedData>
                 <name>EntityControlActionEnum</name>
                 <representation>HLAinteger32BE</representation>
-                <semantics>Enumeration of Entity Control Actions. The datatype is expected to be extended in specific modules defining additional actions.</semantics>
+                <semantics>Enumeration of Entity Control Actions. The datatype is expected to be extended in specific modules to define additional actions.</semantics>
                 <enumerator>
                     <name>ClearEngineering</name>
                     <value>401</value>
@@ -579,11 +579,12 @@ Above license gives you the right to use and redistribute the NETN FOM Module (X
             <semantics>## Overview
 
 The NETN-SE module extends the RPR-SE module by defining:
+
 * Checkpoints
 * Observation posts
 * Minefields
-* Generic Obstacles (OtherArealObject)
-* Areal Breaches
+* Generic obstacles (`OtherArealObject`)
+* Areal breaches
 
 The NETN-SE module also provides extended NETN-ETR tasks related to engineering activities.
 </semantics>
