@@ -26,6 +26,19 @@ NETN-METOC represents environmental conditions for surfaces, layers, and corrido
 
 Environment condition data are published as objects using the classes defined in the NETN-METOC FOM module. In addition, or as an alternative method, interactions can be used to request data from a METOC service.
 
+### Merging Rules for Environment Conditions
+
+Environment conditions can be modelled as objects related to global conditions, explicit locations, or other simulated entities and objects in the synthetic environment.
+
+Since multiple overlapping `METOC_EnvironmentCondition` objects may exist, subscribing federates should apply the following merging rules to calculate the resulting environment conditions:
+
+* `WindSpeed`, `WindDirection`, `PrecipitationIntensity`, `Temperature`, `Humidity`, `BarometricPressure`, `SnowDepth`, and `SnowDensity` are calculated as the average of the overlapping `METOC_EnvironmentCondition` objects
+* `Visibility` is calculated as the minimum visibility distance of the overlapping `METOC_EnvironmentCondition` objects.
+* Conflicting precipitation types are resolved according to the following precedence: `Snow`, `Hail`, `Rain`, and `NoPrecipitation`. For example, if there is one overlapping `METOC_EnvironmentCondition` object with `Snow`, the result is always `Snow`.
+* The average density should be used for the same `Haze` type. Multiple overlapping `METOC_EnvironmentCondition` objects with different `Haze` types can exist.
+* `Moisture` is calculated as the highest enumerated value, making the resulting value the one with the most moisture.
+* The land surface `IceCondition` is calculated as the highest enumerated value, making the resulting value the one with the most severe `IceCondition`.
+
 ### Service
 
 NETN-METOC supports requesting environmental condition data from a server or service provider.
@@ -107,29 +120,6 @@ METOC_Service : ModelType
 
 Root class for all types of environment condition objects.
 
-If not provided, the environment condition is considered global, restricted only by the semantics of its particular subclass.
-
-| Attribute | Datatype | Semantics |
-| --- | --- | --- |
-| GeoReference | GeoReferenceVariant | Optional. A geographical location, region, feature, or simulated object. If not provided, the environment condition is considered global. |
-| METOC_Service | FederateName | Optional. Reference to the METOC service that generated this environment condition. |
-| Priority | UnsignedInteger16 | Optional. Indication of priority when calculating overlapping environment conditions of the same type. If overlapping environment conditions of the same type, e.g., `TroposphereLayer`, exist, then the environment condition with the highest priority takes precedence. If multiple environment conditions with the same highest priority exist, use the NETN-METOC merging rules. |
-
-#### Merging Rules for Environment Conditions
-
-Environment conditions can be modelled as objects related to global conditions, explicit locations, or other simulated entities and objects in the synthetic environment.
-
-Since multiple overlapping `METOC_EnvironmentCondition` objects may exist, subscribing federates should apply the following merging rules to calculate the resulting environment conditions:
-
-* `WindSpeed`, `WindDirection`, `PrecipitationIntensity`, `Temperature`, `Humidity`, `BarometricPressure`, `SnowDepth`, and `SnowDensity` are calculated as the average of the overlapping `METOC_EnvironmentCondition` objects
-* `Visibility` is calculated as the minimum visibility distance of the overlapping `METOC_EnvironmentCondition` objects.
-* Conflicting precipitation types are resolved according to the following precedence: `Snow`, `Hail`, `Rain`, and `NoPrecipitation`. For example, if there is one overlapping `METOC_EnvironmentCondition` object with `Snow`, the result is always `Snow`.
-* The average density should be used for the same `Haze` type. Multiple overlapping `METOC_EnvironmentCondition` objects with different `Haze` types can exist.
-* `Moisture` is calculated as the highest enumerated value, making the resulting value the one with the most moisture.
-* The land surface `IceCondition` is calculated as the highest enumerated value, making the resulting value the one with the most severe `IceCondition`.
-
-#### GeoReference
-
 The `GeoReference` attribute defines the region where the `METOC_EnvironmentCondition` applies.
 
 If `GeoReference` is a geographical area, and the subclass in question has a surface (water/land), the environmental condition applies only within that area of the surface.
@@ -138,9 +128,17 @@ If `GeoReference` is a geographical area, and the environmental condition define
 
 If `GeoReference` is a `RPREntityReference`, a `UUID` (or `NETNEntityReference`), or a `GMLFeatureReference`, the environment condition applies only to the immediate vicinity of the referenced entity/feature and any `Layer` attribute is ignored.
 
+If not provided, the environment condition is considered global, restricted only by the semantics of its particular subclass.
+
+| Attribute | Datatype | Semantics |
+| --- | --- | --- |
+| GeoReference | GeoReferenceVariant | Optional. A geographical location, region, feature, or simulated object. If not provided, the environment condition is considered global. |
+| METOC_Service | FederateName | Optional. Reference to the METOC service that generated this environment condition. |
+| Priority | UnsignedInteger16 | Optional. Indication of priority when calculating overlapping environment conditions of the same type. If overlapping environment conditions of the same type, e.g., `TroposphereLayer`, exist, then the environment condition with the highest priority takes precedence. If multiple environment conditions with the same highest priority exist, use the NETN-METOC merging rules. |
+
 ### Weather
 
-The `Weather` object class represents typical weather-related attributes such as temperature, wind, and precipitation, as well as details regarding barometric pressue, humidity, visibility range, and haze conditions.
+The `Weather` object class represents typical weather-related attributes such as temperature, wind, and precipitation, as well as details regarding barometric pressure, humidity, visibility range, and haze conditions.
 
 | Attribute | Datatype | Semantics |
 | --- | --- | --- |
