@@ -8,13 +8,14 @@
         <securityClassification>Not Classified</securityClassification>
         <copyright/>
         <releaseRestriction></releaseRestriction>
-        <purpose>The NATO Education and Training Network Logistics Module (NETN-LOG) provides a standard interface for representing supplies, equipment and personnel when modelled as part of an aggregated entity. The module also includes support for logistics tasks in a federated distributed simulation.</purpose>
+        <purpose>The NATO Education and Training Network Logistics (NETN-LOG) module provides a standard interface for representing supplies, equipment, and personnel when modelled as part of an aggregate entity. The module also includes support for logistics tasks in a federated distributed simulation.</purpose>
         <applicationDomain>Training</applicationDomain>
-        <description>Military logistics is the discipline of planning and carrying out the movement and maintenance of military forces, including storage, distribution, maintenance and transportation of supplies, equipment and personnel.</description>
-        <useLimitation>The NETN Logistics module covers the following tasks:    
-* Resupply, e.g. refuelling aircraft at an airbase or in the air
-* Repair, e.g. repair of damaged platforms in a facility
-* Transport, e.g. transporting supplies from a specific pick-up point to an off-loading destination</useLimitation>
+        <description>Military logistics is the discipline of planning and carrying out the movement and maintenance of military forces, including storage, distribution, maintenance, and transportation of supplies, equipment, and personnel.</description>
+        <useLimitation>The NETN-LOG module covers the following tasks:
+
+* `Resupply`, e.g., refuelling aircraft at an airbase or in the air.
+* `Repair`, e.g., repair of damaged platforms in a facility.
+* `Transport`, e.g., transporting supplies from a specific pick-up point to an off-loading destination.</useLimitation>
         <useHistory noteReferences="netn-log_changelog_1">v1.1 - Initial version developed by MSG-068 for NETN FOM v1.0. </useHistory>
         <useHistory noteReferences="netn-log_changelog_2">v2.0 - Re-merged version of NETN-LOG FOM Module updated by MSG-163 for NETN FOM v3.0. Includes NETN-SCP, NETN-Supply, NETN-Storage, NETN-Repair and NETN-Transport.</useHistory>
         <useHistory noteReferences="netn-log_changelog_3">v3.0 - Updated version developed by MSG-191. Release included in NETN FOM v4.0</useHistory>
@@ -114,11 +115,11 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Tasks a simulated entity (transporter entity) to transport another simulated entity (transported entity). Successful completion of the task means that (1) the transport and transported entity moves towards a specified pick-up point, (2) the transported entity mounts the transport, (3) the transport moves according to route and at the final waypoint (4) the transported entity dismounts the transport.</semantics>
+                        <semantics>Tasks a simulated entity (transporter entity) to transport another simulated entity (transported entity). Successful completion of the task means that (1) the transport and transported entity move towards a specified pick-up point, (2) the transported entity mounts the transport, (3) the transport moves according to route and at the final waypoint, (4) the transported entity dismounts the transport.</semantics>
                         <parameter>
                             <name>TaskParameters</name>
                             <dataType>TransportTaskStruct</dataType>
-                            <semantics>Required: Task parameters</semantics>
+                            <semantics>Required. Task parameters.</semantics>
                         </parameter>
                     </interactionClass>
                     <interactionClass>
@@ -126,11 +127,11 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Tasks a simulated entity to perform repair activity on another simulated entity (receiving). Successful completion of the task means that the damage state of the receiving entity is improved.</semantics>
+                        <semantics>Tasks a simulated entity to perform a repair activity on another simulated entity (receiving). Successful completion of the task means that the damage state of the receiving entity is improved.</semantics>
                         <parameter>
                             <name>TaskParameters</name>
                             <dataType>RepairTaskStruct</dataType>
-                            <semantics>Required: Task parameters</semantics>
+                            <semantics>Required. Task parameters.</semantics>
                         </parameter>
                     </interactionClass>
                     <interactionClass>
@@ -138,11 +139,11 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Tasks a simulated entity to resupply another simulated entity (receiving). Successful task completion means that supplies are reduced from the tasked entity and increased at the receiving entity.</semantics>
+                        <semantics>Tasks a simulated entity (supplying) to resupply another simulated entity (receiving). Successful task completion means that supplies are reduced from the tasked entity and increased at the receiving entity.</semantics>
                         <parameter>
                             <name>TaskParameters</name>
                             <dataType>ResupplyTaskStruct</dataType>
-                            <semantics>Required: Task parameters</semantics>
+                            <semantics>Required. Task parameters.</semantics>
                         </parameter>
                     </interactionClass>
                 </interactionClass>
@@ -151,11 +152,11 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Instruct federate with the primary responsibility of the specified simulated entity to update the model concerning its Personnel. Only applicable to AggregateEntity.</semantics>
+                    <semantics>Instructs the federate with primary responsibility for the specified simulated entity to update the model concerning its `Personnel`. Only applicable to `AggregateEntity`.</semantics>
                     <parameter>
                         <name>PersonnelStatus</name>
                         <dataType>ResourceStatusStruct</dataType>
-                        <semantics>Required: Status of a specific type of personnel.</semantics>
+                        <semantics>Required. Status of a specific type of personnel.</semantics>
                     </parameter>
                 </interactionClass>
                 <interactionClass>
@@ -163,11 +164,11 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Instruct federate with the primary responsibility of the specified simulated entity to update the model concerning its Supplies. Only applicable to AggregateEntity.</semantics>
+                    <semantics>Instructs the federate with primary responsibility for the specified simulated entity to update the model concerning its `Supplies`. Only applicable to `AggregateEntity`.</semantics>
                     <parameter>
                         <name>SupplyStatus</name>
                         <dataType>SupplyStatusStruct</dataType>
-                        <semantics>Required: New quantity of a specific supply.</semantics>
+                        <semantics>Required. New quantity of a specific supply.</semantics>
                     </parameter>
                 </interactionClass>
                 <interactionClass>
@@ -175,11 +176,11 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Instruct federate with the primary responsibility of the specified simulated entity to update the model concerning its Equipment. Only applicable to AggregateEntity.</semantics>
+                    <semantics>Instructs the federate with primary responsibility for the specified simulated entity to update the model concerning its `Equipment`. Only applicable to `AggregateEntity`.</semantics>
                     <parameter>
                         <name>EquipmentStatus</name>
                         <dataType>ResourceStatusStruct</dataType>
-                        <semantics>Required: Status of a specific type of equipment.</semantics>
+                        <semantics>Required. Status of a specific type of equipment.</semantics>
                     </parameter>
                 </interactionClass>
                 <interactionClass>
@@ -187,31 +188,31 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Request a reset of aspects of an entity's state to its last initialized value.</semantics>
+                    <semantics>Requests a reset of aspects of an entity's state to its last initialized value.</semantics>
                     <parameter>
                         <name>ResetEquipment</name>
                         <dataType>HLAboolean</dataType>
-                        <semantics>Optional: Indicate if equipment state of the entity should be reset to last initialized value. Default is False.</semantics>
+                        <semantics>Optional. Indicates if the equipment state of the entity should be reset to the last initialized value. Default is False.</semantics>
                     </parameter>
                     <parameter>
                         <name>ResetPersonnel</name>
                         <dataType>HLAboolean</dataType>
-                        <semantics>Optional: Indicate if personnel state of the entity should be reset to last initialized value. Default is False.</semantics>
+                        <semantics>Optional. Indicates if the personnel state of the entity should be reset to the last initialized value. Default is False.</semantics>
                     </parameter>
                     <parameter>
                         <name>ResetSupplies</name>
                         <dataType>HLAboolean</dataType>
-                        <semantics>Optional: Indicate if supplies state of the entity should be reset to last initialized value. Default is False.</semantics>
+                        <semantics>Optional. Indicates if the supplies state of the entity should be reset to the last initialized value. Default is False.</semantics>
                     </parameter>
                     <parameter>
                         <name>ResetDamage</name>
                         <dataType>HLAboolean</dataType>
-                        <semantics>Optional: Indicate if damage state of the entity should be reset to last initialized value. Default is False.</semantics>
+                        <semantics>Optional. Indicates if the damage state of the entity should be reset to the last initialized value. Default is False.</semantics>
                     </parameter>
                     <parameter>
                         <name>ResetSpatial</name>
                         <dataType>HLAboolean</dataType>
-                        <semantics>Optional: Indicate if spatial state of the entity should be reset to last initialized value. Default is False.</semantics>
+                        <semantics>Optional. Indicates if the spatial state of the entity should be reset to the last initialized value. Default is False.</semantics>
                     </parameter>
                 </interactionClass>
             </interactionClass>
@@ -222,7 +223,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <enumeratedData>
                 <name>RepairTypeEnum16</name>
                 <representation>RPRunsignedInteger16BE</representation>
-                <semantics>System repaired</semantics>
+                <semantics>System repaired.</semantics>
                 <enumerator>
                     <name>NoRepairsPerformed</name>
                     <value>0</value>
@@ -563,7 +564,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <enumeratedData>
                 <name>EntityControlActionEnum</name>
                 <representation>HLAinteger32BE</representation>
-                <semantics>Enumeration of Entity Control Actions. The datatype is expected to be extended in specific modules defining additional actions.</semantics>
+                <semantics>Enumeration of Entity Control Actions. The datatype is expected to be extended in specific modules to define additional actions.</semantics>
                 <enumerator>
                     <name>Resupply</name>
                     <value>601</value>
@@ -599,7 +600,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <fixedRecordData>
                 <name>AppointmentStruct</name>
                 <encoding>HLAfixedRecord</encoding>
-                <semantics>Date and Time and Location of an appointment.</semantics>
+                <semantics>Date, Time and Location of an appointment.</semantics>
                 <field>
                     <name>DateTime</name>
                     <dataType>EpochTime</dataType>
@@ -614,7 +615,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <fixedRecordData>
                 <name>RepairTaskStruct</name>
                 <encoding>HLAfixedRecord</encoding>
-                <semantics>Task-specific data for Repair task. If receiving entity is a physical entity, the `ResourceType`, and `QuantityToRepair` fields are ignored.</semantics>
+                <semantics>Task-specific data for the `Repair` task. If the receiving entity is a `PhysicalEntity`, the `ResourceType` and `QuantityToRepair` fields are ignored.</semantics>
                 <field>
                     <name>ReceivingEntity</name>
                     <dataType>UUID</dataType>
@@ -644,7 +645,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <fixedRecordData>
                 <name>ResupplyTaskStruct</name>
                 <encoding>HLAfixedRecord</encoding>
-                <semantics>Task-specific data for Resupply task.</semantics>
+                <semantics>Task-specific data for the `Resupply` task.</semantics>
                 <field>
                     <name>ReceivingEntity</name>
                     <dataType>UUID</dataType>
@@ -659,7 +660,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <fixedRecordData>
                 <name>TransportTaskStruct</name>
                 <encoding>HLAfixedRecord</encoding>
-                <semantics>Task-specific data for Transport task.</semantics>
+                <semantics>Task-specific data for the `Transport` task.</semantics>
                 <field>
                     <name>TransportedEntities</name>
                     <dataType>ArrayOfUuid</dataType>
@@ -842,7 +843,7 @@ Modules in AMSP-04 Ed. A. NATO Education and Training Network Federation Archite
             <label>netn-log_overview</label>
             <semantics>## Overview
 
-The NETN-LOG modules extend the RPR-FOM `AggregateEntity` object class with attributes for `Supplies`, `Equipment` and `Personnel`.
+The NETN-LOG module extends the RPR-FOM `AggregateEntity` object class with attributes for `Supplies`, `Equipment`, and `Personnel`.
 
 ```mermaid
 classDiagram
@@ -863,13 +864,14 @@ AggregateEntity : Dimensions(RPR-Aggregate)
 
 These optional attributes allow the sharing of ground-truth aggregated data related to the status of equipment, personnel, and supplies.
 
-The NETN-LOG modules also extend the NETN-SMC module to provide a set of `SMC_EntityControl` Actions.
+The NETN-LOG module also extends the NETN-SMC module to provide a set of `SMC_EntityControl` actions.
 
 ```mermaid
 classDiagram
 direction LR
 HLAinteractionRoot &lt;|-- SMC_EntityControl
 HLAinteractionRoot : UniqueId(NETN-BASE)
+HLAinteractionRoot : SendTime(NETN-BASE)
 SMC_EntityControl &lt;|-- Task
 SMC_EntityControl &lt;|-- SetPersonnelStatus
 SMC_EntityControl &lt;|-- SetSuppliesStatus
@@ -893,129 +895,113 @@ Reset : ResetSpatial
 Reset : ResetSupplies
 ```
 
-4.	Three control actions extend the NETN-ETR `Task` interaction and associated pattern to provide `Transport`, `Repair`, and `Resupply` tasks.
+Use the `SetPersonnelStatus`, `SetEquipmentStatus`, and `SetSuppliesStatus` interactions to request an immediate change in the `Personnel`, `Equipment`, or `Supplies` attributes of a simulated `AggregateEntity`.
 
-Use the `SetPersonnelStatus`, `SetEquipmentStatus`, and `SetSuppliesStatus` to request an immediate change in the `Personnel`, `Equipment`, or `Supplies` attributes of a simulated `AggregateEntity`.
+Use the `Reset` control interaction to request an immediate reset of state to the last initialized value for the indicated aspects. The last initialized value is defined as the first value published by the current federate after applying one of the methods of initialization.
 
-Use the `Reset` control interaction to request an immediate revert of state to the last initialized value for the indicated aspects. The last initialized value is defined as the first value published by the current federate after applying one of the methods of initialization.
+Finally, three control actions extend the NETN-ETR `Task` interaction and associated pattern to provide `Transport`, `Repair`, and `Resupply` tasks.
 
+### Resupply Task
 
-### Transfer of Supplies
+Use the `Resupply` interaction to transfer supplies from one simulated entity (Supplying Entity) to another (Receiving Entity). The `Resupply` interaction uses the NETN-ETR tasking pattern, and the NETN-LOG module extends task datatypes to include definitions for the resupply task.
 
-Use the `Resupply` interaction to transfer supplies from one simulated entity (supplier) to another (receiver). The `Resupply` interaction uses the NETN-ETR tasking pattern, and the NETN-LOG modules extend task datatypes to include resupply task definitions.
-
-The transfer process is modelled by reducing the supplies of the supplier entity and attempting to set the increased supplies of the receiver entity using the `SetSuppliesStatus` entity control action. If both entities are modelled in the same federate, the `SetSuppliesStatus` is not required, and the supplies status can be changed directly.
-
-
+The transfer process is modelled by reducing the supplies of the supplying entity and attempting to set the increased supplies of the receiving entity using the `SetSuppliesStatus` entity control action. If both entities are modelled in the same federate, the `SetSuppliesStatus` interaction is not required, and the supplies status can be changed directly.
 
 ```mermaid
 sequenceDiagram
 autonumber
-Tasking Federate-&gt;&gt;Supplier Entity Federate: Reupply(SupplierEntity, ReceiverEntity)
-Supplier Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Started)
-Supplier Entity Federate-&gt;&gt;Receiver Entity Federate: SetSuppliesStatus(ReceiverEntity)
-Supplier Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Complete)
+Tasking Federate-&gt;&gt;Supplying Entity Federate: Resupply(Supplies, ReceivingEntity)
+Supplying Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Started)
+Supplying Entity Federate-&gt;&gt;Receiving Entity Federate: SetSuppliesStatus(ReceivingEntity)
+Supplying Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Completed)
 
 ```
 
-```
+1. A Tasking Federate sends a `Resupply` task with references to the supplying and receiving entities.
 
+2. The Supplying Entity Federate sends an `ETR_TaskStatus` interaction to indicate the start of the transfer.
 
-1. A Tasking Federate sends a `Resupply` task with references to the supplier and receiver entities.
+3. During the transfer, the Supplying Entity Federate updates the state of the supplying entity either continuously or once after the transfer. Use the `SetSuppliesStatus` interaction to request an update of supplies for the receiving entity.
 
-2. The Supplier Entity Federate sends an `ETR_TaskStatus` interaction to indicate the start of the transfer.
+4. Upon completion, the Supplying Entity Federate sends an `ETR_TaskStatus` interaction to indicate task success or failure.
 
-3. During the transfer, update the state of the supplier entity continuously or once after the transfer. Use the `SetSuppliesStatus` interaction to request an update of supplies for the receiver entity.
-
-4. On completion, the Supplier Entity Federate sends an `ETR_TaskStatus` interaction to indicate task success or failure.
-
-The Supplies attribute of both the supplier and receiver `AggregateEntity` can be updated during the resupply task, and a final update must be provided when the resupply is completed.
+A final update to the `Supplies` attribute of both the supplying and the receiving `AggregateEntity` must be provided when the resupply is completed. If applicable, they also can be updated during the resupply task.
 
 ### Repair Task
 
-Use the Repair interaction to initiate a task for an entity to repair (Repairing Entity) another entity (Receiver Entity).
+Use the `Repair` interaction to initiate a task for an entity to repair (Repairing Entity) another entity (Receiving Entity).
 
-Use the `SetEquipmentStatus` or the `SetPersonnelStatus` entity control interaction to model the repair process by attempting to set the receiver entity's resources status. If both entities are modelled in the same federate, the `SetEquipmentStatus` and the `SetPersonnelStatus` are not required, and the status can be changed directly.
-
-
+Use the `SetEquipmentStatus` or `SetPersonnelStatus` entity control interaction to model the repair process by attempting to set the receiving entity's resource status. If both entities are modelled in the same federate, the `SetEquipmentStatus` and `SetPersonnelStatus` interactions are not required, and the status can be changed directly.
 
 ```mermaid
 sequenceDiagram
 autonumber
-Tasking Federate-&gt;&gt;Repairing Entity Federate: Repair(RepairingEntity, ReceiverEntity)
+Tasking Federate-&gt;&gt;Repairing Entity Federate: Repair(RepairingEntity, ReceivingEntity)
 Repairing Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Started)
-Repairing Entity Federate-&gt;&gt;Receiver Federate: SetResourceStatus(UpdateState)
+Repairing Entity Federate-&gt;&gt;Receiving Federate: SetEquipmentStatus(ResourceStatusStruct)&lt;br/&gt;or SetPersonnelStatus(ResourceStatusStruct)
 Repairing Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Completed)
 ```
 
+1. A Tasking Federate sends a `Repair` task referencing the repairing and receiving entities.
 
-1. A Tasking Federate sends a `Repair` task referencing the repairing and receiver entities.
+2. The Repairing Entity Federate sends an `ETR_TaskStatus` interaction to indicate the start of the repair.
 
-2. The Repairing Entity Federate sends an `ETR_TaskStatus` interaction to indicate the start of the transfer.
-
-3. During the repair, either use the `SetEquipmentStatus` or `SetPersonnelStatus` interaction to request an update of a specific type of resource modelled for the receiver entity.
+3. During the repair, use either the `SetEquipmentStatus` or `SetPersonnelStatus` interaction to request an update of a specific type of resource modelled for the receiving entity.
 
 4. On completion, the Repairing Entity Federate sends an `ETR_TaskStatus` interaction to indicate task success or failure.
 
-The `Equipment` or the `Personnel` attributes of the repaired `AggregateEntity` can be updated during the repair task, and a final update must be provided when the repair is completed.
-
+A final update to the `Equipment` or `Personnel` attributes of the repaired `AggregateEntity` must be provided when the repair is completed. If applicable, they also can be updated during the repair task.
 
 ### Transport Task
 
-Use the `Transport` task to instruct a simulated entity (Transport Entity) to transport other simulated entities (Transported Entity) from a pick-up location to a destination. The transport task combines the `Attach`, `MoveByRoute`, and `Detach` tasks defined in the NETN-ETR module.
+Use the `Transport` task to instruct a simulated entity (Transporting Entity) to transport other simulated entities (Transported Entity) from a pick-up location to a destination. The transport task combines the `Attach`, `MoveByRoute`, and `Detach` tasks defined in the NETN-ETR module.
 
 The transport task consists of the following phases:
 
-
-1. Move to the pick-up location
-2. Embark/Mount/Load simulated entities by attaching them to the Transport Entity.
+1. Move to the pick-up location.
+2. Embark/Mount/Load simulated entities by attaching them to the Transporting Entity.
 3. Move according to a specified route to the destination.
-4. Disembark/Dismount/Unload simulated entities by detaching them from the Transport Entity.
-
+4. Disembark/Dismount/Unload simulated entities by detaching them from the Transporting Entity.
 
 ```mermaid
 sequenceDiagram
 autonumber
-Tasking Federate-&gt;&gt;Transport Entity Federate: RequestTransport(TransportEntity, TransportedEntities)
-Transport Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Started)
-Note over Transport Entity Federate:Move to Pick-up location
-Transport Entity Federate-&gt;&gt;Transported Entity Federate: Attach(TransportedEntity, TransportEntity)
-Transported Entity Federate-&gt;&gt;Transport Entity Federate: ETR_TaskStatus(Started)
-Transported Entity Federate-&gt;&gt;Transport Entity Federate: ETR_TaskStatus(Completed)
-Note over Transport Entity Federate:Move by Route
-Transport Entity Federate-&gt;&gt;Transported Entity Federate: Detach(TransportedEntity, TransportEntity)
-Transported Entity Federate-&gt;&gt;Transport Entity Federate: ETR_TaskStatus(Started)
-Transported Entity Federate-&gt;&gt;Transport Entity Federate: ETR_TaskStatus(Completed)
+Tasking Federate-&gt;&gt;Transporting Entity Federate: RequestTransport(TransportEntity, TransportedEntities)
+Transporting Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Started)
+Note over Transporting Entity Federate: Move to Pick-up location
+Transporting Entity Federate-&gt;&gt;Transported Entity Federate: Attach(TransportedEntity, TransportEntity)
+Transported Entity Federate-&gt;&gt;Transporting Entity Federate: ETR_TaskStatus(Started)
+Transported Entity Federate-&gt;&gt;Transporting Entity Federate: ETR_TaskStatus(Completed)
+Note over Transporting Entity Federate: Move by Route
+Transporting Entity Federate-&gt;&gt;Transported Entity Federate: Detach(TransportedEntity, TransportEntity)
+Transported Entity Federate-&gt;&gt;Transporting Entity Federate: ETR_TaskStatus(Started)
+Transported Entity Federate-&gt;&gt;Transporting Entity Federate: ETR_TaskStatus(Completed)
 
-Transport Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Completed)
+Transporting Entity Federate-&gt;&gt;Tasking Federate: ETR_TaskStatus(Completed)
 ```
 
+1. A Tasking Federate sends a `Transport` task referencing the transport and transported entities. It also provides a route for the transport and an optional appointment to describe the location and time for pick-up.
 
-1. A Tasking Federate sends a `Transport` task referencing the transport and transported entities. Also, provide a route for the transport and an optional appointment to describe the location and time for pick-up.
+2. The Transporting Entity Federate sends an `ETR_TaskStatus` interaction to indicate the start of the transport task.
 
-2. The Transport Entity Federate sends an `ETR_TaskStatus` interaction to indicate the start of the transport task.
-
-3. At the pick-up location, the Transport Entity Federate initiates a NETN-ETR `Mount` task for the transported entity to embark/mount on the transport.
+3. At the pick-up location, the Transporting Entity Federate initiates a NETN-ETR `Attach` task for the transported entity to embark/mount on the transport.
 
 4. The Transported Entity Federate sends an `ETR_TaskStatus` interaction to indicate the start of the embarkation/mounting process.
 
-5. When the embarkation/mounting is complete, the Transported Entity Federate sends an `ETR_TaskStatus` interaction to indicate successful completion. Then, the transport entity conducts its movement according to the transport route.
+5. When the embarkation/mounting is complete, the Transported Entity Federate sends an `ETR_TaskStatus` interaction to indicate successful completion. Then, the transporting entity conducts its movement according to the transport route.
 
-6. When at the final destination of the transport route, the Transport Entity Federate initiates a NETN-ETR `Dismount` task for the transported entity to disembark/dismount on the transport.
-
+6. When at the final destination of the transport route, the Transporting Entity Federate initiates a NETN-ETR `Detach` task for the transported entity to disembark/dismount on the transport.
 
 7. The Transported Entity Federate sends an `ETR_TaskStatus` interaction to indicate the start of the disembarkation/dismounting process.
 
 8. When the disembarkation/dismounting is complete, the Transported Entity Federate sends an `ETR_TaskStatus` interaction to indicate successful completion.
 
-9. Finally, the Transport Entity Federate sends an `ETR_TaskStatus` to indicate whether the transport task has succeeded or failed.
+9. Finally, the Transporting Entity Federate sends an `ETR_TaskStatus` interaction to indicate whether the transport task has succeeded or failed.
 
+The transport task is rejected if the transporting entity is unable to transport all specified simulated entities. An `AggregateEntity` representation of a transported entity may require a NETN-MRM `Disaggregate` or `Divide` action to fit on the transport.
 
-
-
-The transport task is rejected if the transport entity is unable to transport all specified simulated entities. An AggregatedEntity representation of a transported entity may require a NETN-MRM Disaggregate or Divide action to fit on the transport.
-
-A scenario can start with some entities already embarked on transport. Use the NETN-ENTITY `BaseEntity` attribute `HostEntity` to identify a potential transporting entity.</semantics>
+A scenario can start with some entities already embarked on a transport. Use the NETN-ENTITY `BaseEntity` attribute `HostEntity` to identify a potential transporting entity.
+</semantics>
         </note>
     </notes>
 </objectModel>
