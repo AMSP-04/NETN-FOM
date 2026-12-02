@@ -7,13 +7,14 @@
         <modificationDate>2024-03-07</modificationDate>
         <securityClassification>Not Classified</securityClassification>
         <copyright/>
-        <purpose>The NATO Education and Training Organization (NETN-ORG) module provides a standard way to represent organizations in the simulation scenario and their relationships and structure. The relationships include unit command structure, relationships between organizations, unit equipment, and installations.</purpose>
+        <purpose>The NATO Education and Training Network Organization (NETN-ORG) module provides a standard way to represent organizations in the simulation scenario, as well as their relationships and structure. The relationships include unit command structure, relationships between organizations, unit equipment, and installations.</purpose>
         <applicationDomain></applicationDomain>
-        <description>Simulating organizational elements requires knowledge of intra-organizational relationships, e.g., superior, subordinate, and inter-organizational relationships with other organizations, e.g., friendly or hostile. The NETN-ORG supports initialization and organizations' dynamic change of this information.</description>
-        <useLimitation>Use the NETN-ORG information to: 
-* initialize simulated entities 
-* perform disaggregation, aggregation, divide and merge actions using NETN-MRM 
-* change organizational relationships 
+        <description>Simulating organizational elements requires knowledge of intra-organizational relationships, e.g., superior and subordinate, as well as inter-organizational relationships, e.g., friendly or hostile. The NETN-ORG module supports initialization of organizations and the dynamic change of this information.</description>
+        <useLimitation>Use the NETN-ORG information to:
+
+* initialize simulated entities
+* perform disaggregation, aggregation, divide and merge actions using NETN-MRM
+* change organizational relationships
 * capture simulated unit and equipment state as snapshots</useLimitation>
         <useHistory>v1.0 - Initial version developed by MSG-163. Release included in NETN FOM v3.0</useHistory>
         <useHistory noteReferences="netn-org_changelog_1">v2.0 - Updated version developed by MSG-191. Release included in NETN FOM v4.0</useHistory>
@@ -62,7 +63,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <objectClass>
                 <name>ORG_Root</name>
                 <sharing>Neither</sharing>
-                <semantics>The object class for all NETN-ORG object classes</semantics>
+                <semantics>The root class for all NETN-ORG object classes.</semantics>
                 <attribute>
                     <name>Name</name>
                     <dataType>HLAunicodeString</dataType>
@@ -78,7 +79,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                 <objectClass>
                     <name>OrganizationElement</name>
                     <sharing>Subscribe</sharing>
-                    <semantics>An object class for all NETN-ORG organizational elements</semantics>
+                    <semantics>An object class for all NETN-ORG organizational elements.</semantics>
                     <attribute>
                         <name>Organization</name>
                         <dataType>UUID</dataType>
@@ -89,7 +90,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Required: A reference to the organization the element is affiliated with.</semantics>
+                        <semantics>Required. A reference to the organization the element is affiliated with.</semantics>
                     </attribute>
                     <attribute>
                         <name>SuperiorUnit</name>
@@ -101,7 +102,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Required: A reference to a unit within the organization for which this element is a subunit/equipment or controlled installation.  The default value is all zeros (no aggregate unit).</semantics>
+                        <semantics>Required. A reference to a unit within the organization for which this element is a subunit/equipment or controlled installation. The default value is all zeros (no aggregate unit).</semantics>
                     </attribute>
                     <attribute>
                         <name>EntityType</name>
@@ -125,7 +126,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Required. Initial symbol identifier and amplification data for this element. In NETN-ORG the symbol identifier acts as a template and may contain wildcard characters '*' to indicate undefined elements of the symbol code.</semantics>
+                        <semantics>Required. Initial symbol identifier and amplification data for this element. In NETN-ORG, the symbol identifier acts as a template and may contain wildcard characters '*' to indicate undefined elements of the symbol code.</semantics>
                     </attribute>
                     <attribute>
                         <name>Location</name>
@@ -149,12 +150,12 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Optional. A reference to a unit or equipment controlling the movement or operating an installation. E.g. a unit embarked on a transport, or a helicopter on a ship. The default value is all zeros, indicating that the unit is not embarked in or mounted on any other unit or equipment. Not applicable to `Installation`.</semantics>
+                        <semantics>Optional. A reference to a unit or equipment controlling the movement or operating an installation. E.g. a unit embarked on a transport, or a helicopter on a ship. The default value is all zeros, indicating that the unit is not embarked in or mounted on any other unit or equipment. Not applicable if this is an `Installation` object.</semantics>
                     </attribute>
                     <objectClass>
                         <name>Equipment</name>
                         <sharing>PublishSubscribe</sharing>
-                        <semantics>An equipment represents individual physical items defined specifically and apart from any holdings defined for the `HostUnit`. Equipment includes platforms, munition and sensors object.</semantics>
+                        <semantics>An equipment represents individual physical items defined specifically and apart from any holdings defined for the `HostUnit`. Equipment includes platforms, munition and sensor objects.</semantics>
                     </objectClass>
                     <objectClass>
                         <name>Unit</name>
@@ -206,7 +207,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                             <sharing>PublishSubscribe</sharing>
                             <transportation>HLAreliable</transportation>
                             <order>Receive</order>
-                            <semantics>Optional. A set of holdings defined for this unit in addition to holdings defined for all subunits and any specific `Equipment` objects with this unit as `HostUnit . The default is an empty list.`</semantics>
+                            <semantics>Optional. A set of holdings defined for this unit in addition to holdings defined for all subunits and any specific `Equipment` objects with this unit as `HoldingUnit . The default is an empty list.`</semantics>
                         </attribute>
                         <attribute>
                             <name>Formation</name>
@@ -224,13 +225,13 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <objectClass>
                         <name>Installation</name>
                         <sharing>PublishSubscribe</sharing>
-                        <semantics>Installations are facilities, e.g. harbours, airfields, or engineering objects, e.g. minefields.</semantics>
+                        <semantics>Installations are facilities, e.g. harbours and airfields, or engineering objects, e.g. minefields.</semantics>
                     </objectClass>
                 </objectClass>
                 <objectClass>
                     <name>Organization</name>
                     <sharing>PublishSubscribe</sharing>
-                    <semantics>An organization have relationships with other organizations. Units belonging to different organizations have the same relationship as the organizations they belong to. However, the relationships between organizations can be asymmetrical, e.g. Side A can be hostile to B while B is neutral to A. Furthermore, the relation may change during a federation execution.</semantics>
+                    <semantics>An organization can have relationships with other organizations. Units belonging to different organizations have the same relationship as the organizations they belong to. However, the relationships between organizations can be asymmetrical, e.g. Side A can be hostile to B while Side B is neutral to A. Furthermore, the relation may change during a federation execution.</semantics>
                     <attribute>
                         <name>Relationships</name>
                         <dataType>ArrayOfRelationship</dataType>
@@ -253,7 +254,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Required: A force identifier indicate a special relationship with an organization in the scenario designated as the default perspective of the scenario. The force identifier applies to all simulated entities representing an organizational element belonging to the organization and is a required attribute for all `PhysicalEntity` and `AggregateEntity` objects in the federation.</semantics>
+                        <semantics>Required. A force identifier indicates a special relationship with an organization in the scenario designated as the default perspective of the scenario. The force identifier applies to all simulated entities representing an organizational element belonging to the organization and is a required attribute for all `PhysicalEntity` and `AggregateEntity` objects in the federation.</semantics>
                     </attribute>
                     <attribute>
                         <name>CountryCode</name>
@@ -265,14 +266,14 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Optional: Numerical country code based on ISO 3166-1 numeric. The numeric codes 900 to 999 can be user-assigned in the federation agreement.</semantics>
+                        <semantics>Optional. Numerical country code based on ISO 3166-1 numeric. The numeric codes 900 to 999 can be user-assigned in the federation agreement.</semantics>
                     </attribute>
                 </objectClass>
             </objectClass>
             <objectClass>
                 <name>BaseEntity</name>
                 <sharing>Subscribe</sharing>
-                <semantics>A base class of aggregate and discrete scenario domain participants. The BaseEntity class is characterized by being located at a particular location in space and independently movable, if capable of movement at all. It specifically excludes elements normally considered to be a component of another element. The BaseEntity class is intended to be a container for common attributes for entities of this type. Since it lacks sufficient class specific attributes that are required for simulation purposes, federates cannot publish objects of this class. Certain simulation management federates, e.g. viewers, may subscribe to this class. Simulation federates will normally subscribe to one of the subclasses, to gain the extra information required to properly simulate the entity.</semantics>
+                <semantics>A base class of aggregate and discrete scenario domain participants. The `BaseEntity` class is characterized by being located at a particular location in space and independently movable, if capable of movement at all. It specifically excludes elements normally considered to be a component of another element. The `BaseEntity` class is intended to be a container for common attributes for entities of this type. Since it lacks sufficient class-specific attributes that are required for simulation purposes, federates cannot publish objects of this class. Certain simulation management federates, e.g. viewers, may subscribe to this class. Simulation federates will normally subscribe to one of the subclasses, to gain the extra information required to properly simulate the entity.</semantics>
                 <attribute>
                     <name>Organization</name>
                     <dataType>UUID</dataType>
@@ -283,7 +284,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Optional: The organization in the scenario this entity belongs to.</semantics>
+                    <semantics>Optional. The organization in the scenario that this entity belongs to.</semantics>
                 </attribute>
             </objectClass>
             <objectClass>
@@ -302,7 +303,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Optional. The organization Unit elements for which the federate has the responsibility of modelling corresponding Aggregate Entities.  The default is an empty list.</semantics>
+                        <semantics>Optional. The organization's `Unit` elements for which the federate has the responsibility of modelling corresponding `AggregateEntities`. The default is an empty list.</semantics>
                     </attribute>
                     <attribute>
                         <name>PhysicalEntityAllocation</name>
@@ -314,7 +315,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                         <sharing>PublishSubscribe</sharing>
                         <transportation>HLAreliable</transportation>
                         <order>Receive</order>
-                        <semantics>Optional. The the organization Equipment or Installation elements for which the federate has the responsibility of simulating a Physical Entity.  The default is an empty list.</semantics>
+                        <semantics>Optional. The the organization's `Equipment` and `Installation` elements for which the federate has the responsibility of simulating a `PhysicalEntity`. The default is an empty list.</semantics>
                     </attribute>
                 </objectClass>
             </objectClass>
@@ -330,11 +331,11 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Request a change in the organizational structure. The federate with the primary responsibility of the referenced entity (OrganizationElement) should if possible update the `SuperiorUnit` relationship.</semantics>
+                    <semantics>Request a change in the organizational structure. The federate with the primary responsibility of the referenced entity (`OrganizationElement`) should if possible update the `SuperiorUnit` relationship.</semantics>
                     <parameter>
                         <name>SuperiorUnit</name>
                         <dataType>UUID</dataType>
-                        <semantics>Required: Reference to a Unit for which the referenced entity (OrganizationElement) is requested to relate to as a subunit/equipment.</semantics>
+                        <semantics>Required. Reference to a `Unit` for which the referenced entity (`OrganizationElement`) is requested to relate as a subunit/equipment.</semantics>
                     </parameter>
                 </interactionClass>
             </interactionClass>
@@ -358,7 +359,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <enumeratedData>
                 <name>FormationTypeEnum32</name>
                 <representation>HLAinteger32BE</representation>
-                <semantics>Enumerated choice for the type of formation being Ground, Air, Surface or Subsurface.</semantics>
+                <semantics>Enumerated choice for the type of formation (Ground, Air, Surface or Subsurface).</semantics>
                 <enumerator>
                     <name>GROUND</name>
                     <value>0</value>
@@ -428,7 +429,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <enumeratedData>
                 <name>AirFormationTypeEnum32</name>
                 <representation>HLAinteger32BE</representation>
-                <semantics>Air formation</semantics>
+                <semantics>Air formation.</semantics>
                 <enumerator>
                     <name>NOT_SPECIFIED</name>
                     <value>0</value>
@@ -437,7 +438,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <enumeratedData>
                 <name>SurfaceFormationTypeEnum32</name>
                 <representation>HLAinteger32BE</representation>
-                <semantics>Surface formation</semantics>
+                <semantics>Surface formation.</semantics>
                 <enumerator>
                     <name>NOT_SPECIFIED</name>
                     <value>0</value>
@@ -446,7 +447,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <enumeratedData>
                 <name>SubsurfaceFormationTypeEnum32</name>
                 <representation>HLAinteger32BE</representation>
-                <semantics>Subsurface formation</semantics>
+                <semantics>Subsurface formation.</semantics>
                 <enumerator>
                     <name>NOT_SPECIFIED</name>
                     <value>0</value>
@@ -508,7 +509,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <enumeratedData>
                 <name>EntityControlActionEnum</name>
                 <representation>HLAinteger32BE</representation>
-                <semantics>Enumeration of Entity Control Actions. The datatype is expected to be extended in specific modules defining additional actions.</semantics>
+                <semantics>Enumeration of Entity Control Actions. The datatype is expected to be extended in specific modules to define additional actions.</semantics>
                 <enumerator>
                     <name>ChangeSuperiorUnit</name>
                     <value>800</value>
@@ -550,7 +551,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <fixedRecordData>
                 <name>Holding</name>
                 <encoding>HLAfixedRecord</encoding>
-                <semantics>Static and dynamic data about the holding. The `EntityType` determines if the holding is a platform, munition, lifeform, supplies etc.</semantics>
+                <semantics>Static and dynamic data about the holding. The `EntityType` determines if the holding is a platform, munition, lifeform, supplies, etc.</semantics>
                 <field>
                     <name>Name</name>
                     <dataType>HLAunicodeString</dataType>
@@ -634,7 +635,7 @@ Use 0.0.0.0.0.0.0 when not defined.</semantics>
                     <semantics>Subsurface formations, currently not specified.</semantics>
                 </alternative>
                 <encoding>HLAvariantRecord</encoding>
-                <semantics>Struct for enumerated choice for the type of formation being Ground, Air, Surface or Subsurface.</semantics>
+                <semantics>Struct for enumerated choice for the type of formation (Ground, Air, Surface or Subsurface).</semantics>
             </variantRecordData>
         </variantRecordDataTypes>
     </dataTypes>
@@ -730,12 +731,11 @@ The NETN-ORG organization elements are the basis for initializing simulated enti
 ## Organization
 
 In NETN-ORG, an `Organization` is a representation used to:
+
 1. group elements of the organization
 2. define relationships between different organizations
 
 All `BaseEntity` objects are associated with a specific `Organization`.The required RPR-FOM attribute `ForceIdentifier` can be derived from the referenced organization and the corresponding `Organization` attribute `ForceIdentifier`.
-
-
 
 ```mermaid
 classDiagram
@@ -772,11 +772,9 @@ Each `Organization` is defined by a structure of `OrganizationElement` objects. 
 
 1. `Unit` represents an element at a specified level in the organization. An organizational unit can contain subunits and can belong to a superior unit. A unit consists of equipment, personnel and supplies; these holdings can belong directly to the unit or indirectly as a holding of a subunit.
 2. `Equipment` represents individual physical items explicitly defined and apart from any holdings defined for the `HostUnit`. Equipment includes platforms, munition and sensor objects.
-3. `Installation` are facilities, e.g. harbours, airfields, or engineering objects, e.g. minefields.
+3. `Installation` are facilities, e.g., harbours and airfields, or engineering objects, e.g., minefields.
 
-To request a change of `SuperiorUnit`, use the NETN-SMC entity control action `ChangeSuperiorUnit`.
-
-
+NETN-ORG extends NETN-SMC. To request a change of `SuperiorUnit`, use the NETN-SMC entity control action `ChangeSuperiorUnit`.
 
 ```mermaid
 classDiagram
@@ -790,10 +788,9 @@ ChangeSuperiorUnit : SuperiorUnit
 
 ```
 
-
 ## Allocation to Federates
 
-The NETN-ORG can also provide the initial allocation of responsibility to a federate for what `Equipment` is represented as a `PhysicalEntity` and what `Unit` is represented as an `AggregateEntity`. The NETN-SMC object class `SMC_Service` is subclassed with the `EntitySimulation` class, which can publish the allocation of initial modelling responsibility for each instance.
+NETN-ORG extends the NETN-SMC object class `SMC_Service` with the `EntitySimulation` class that for each instance can publish the allocation of initial modelling responsibility. The arrays `AggregateEntityAllocation` and `PhysicalEntityAllocation` within the `EntitySimulation` object provide the initial allocation of responsibility to a federate for what `Equipment` is represented as a `PhysicalEntity` and what `Unit` is represented as an `AggregateEntity`.
 
 ```mermaid
 classDiagram
@@ -807,7 +804,8 @@ SMC_Service &lt;|-- EntitySimulation
 SMC_Service : Federate(NETN-SMC)
 EntitySimulation : AggregateEntityAllocation
 EntitySimulation : PhysicalEntityAllocation
-```</semantics>
+```
+</semantics>
         </note>
     </notes>
 </objectModel>
