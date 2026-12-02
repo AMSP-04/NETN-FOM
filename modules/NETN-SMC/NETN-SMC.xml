@@ -58,7 +58,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Required: The federate providing the service.</semantics>
+                    <semantics>Required. The federate providing the service.</semantics>
                 </attribute>
                 <attribute>
                     <name>SupportedActions</name>
@@ -70,13 +70,13 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Required: Indicates which SMC control actions are supported by the referenced federate.</semantics>
+                    <semantics>Required. Indicates which SMC control actions are supported by the referenced federate.</semantics>
                 </attribute>
             </objectClass>
             <objectClass>
                 <name>BaseEntity</name>
                 <sharing>Subscribe</sharing>
-                <semantics>A base class of aggregate and discrete scenario domain participants. The BaseEntity class is characterized by being located at a particular location in space and independently movable, if capable of movement at all. It specifically excludes elements normally considered to be a component of another element. The BaseEntity class is intended to be a container for common attributes for entities of this type. Since it lacks sufficient class specific attributes that are required for simulation purposes, federates cannot publish objects of this class. Certain simulation management federates, e.g. viewers, may subscribe to this class. Simulation federates will normally subscribe to one of the subclasses, to gain the extra information required to properly simulate the entity.</semantics>
+                <semantics>A base class of aggregate and discrete scenario domain participants. The `BaseEntity` class is characterized by being located at a particular location in space and independently movable, if capable of movement at all. It specifically excludes elements normally considered to be a component of another element. The `BaseEntity` class is intended to be a container for common attributes for entities of this type. Since it lacks sufficient class-specific attributes that are required for simulation purposes, federates cannot publish objects of this class. Certain simulation management federates, e.g. viewers, may subscribe to this class. Simulation federates will normally subscribe to one of the subclasses, to gain the extra information required to properly simulate the entity.</semantics>
                 <attribute>
                     <name>SupportedActions</name>
                     <dataType>EntityControlActions</dataType>
@@ -87,7 +87,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                     <sharing>PublishSubscribe</sharing>
                     <transportation>HLAreliable</transportation>
                     <order>Receive</order>
-                    <semantics>Optional: Indicates what control actions are supported by an individual simulated entity.</semantics>
+                    <semantics>Optional. Indicates what control actions are supported by an individual simulated entity.</semantics>
                 </attribute>
             </objectClass>
         </objectClass>
@@ -111,7 +111,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                 <parameter>
                     <name>Federate</name>
                     <dataType>FederateName</dataType>
-                    <semantics>Required: The federate intended as the receiver of this control action.</semantics>
+                    <semantics>Required. The federate intended as the receiver of this control action.</semantics>
                 </parameter>
             </interactionClass>
             <interactionClass>
@@ -123,7 +123,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                 <parameter>
                     <name>Entity</name>
                     <dataType>UUID</dataType>
-                    <semantics>Required: Reference to a simulation entity for which the control action is intended.</semantics>
+                    <semantics>Required. Reference to a simulation entity for which the control action is intended.</semantics>
                 </parameter>
             </interactionClass>
             <interactionClass>
@@ -135,12 +135,12 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
                 <parameter>
                     <name>Action</name>
                     <dataType>UUID</dataType>
-                    <semantics>Required: Reference to the control action this is a response to. The reference corresponds to the NETN-BASE `UniqueId` parameter of the control action interaction.</semantics>
+                    <semantics>Required. A reference to the control action that this is a response to. The reference corresponds to the NETN-BASE `UniqueId` parameter of the control action interaction.</semantics>
                 </parameter>
                 <parameter>
                     <name>Status</name>
                     <dataType>HLAboolean</dataType>
-                    <semantics>Required: Indicates success or failure of a corresponding control action.</semantics>
+                    <semantics>Required. Indicates success or failure of a corresponding control action.</semantics>
                 </parameter>
             </interactionClass>
         </interactionClass>
@@ -159,7 +159,7 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
             <enumeratedData>
                 <name>EntityControlActionEnum</name>
                 <representation>HLAinteger32BE</representation>
-                <semantics>Enumeration of Entity Control Actions. The datatype is expected to be extended in specific modules defining additional actions.</semantics>
+                <semantics>Enumeration of Entity Control Actions. The datatype is expected to be extended in specific modules to define additional actions.</semantics>
                 <enumerator>
                     <name>Other</name>
                     <value>0</value>
@@ -187,13 +187,14 @@ Above license gives you the right to use and redistribute this FOM Module (XML f
         <note>
             <label>netn-smc_overview</label>
             <semantics>## Overview
+
 The module defines three (3) basic control actions
 
 * Use the `SMC_FederationControl` for actions intended for all federates in the federation.
-* Use `SMC_FederateControl` for  actions intended for a known federate
+* Use `SMC_FederateControl` for actions intended for a known federate.
 * Use `SMC_EntityControl` for actions related to a specific simulation entity. The interaction is expected to be processed by the federate with the modelling responsibility for the entity.
 
-When sending a `SMC_FederateControl` or `SMC_EntityControl` action, the receiving federate shall respond to the action using a `SMC_Response` interaction to indicate success or failure to accept or achieve the action.
+When sending an `SMC_FederateControl` or `SMC_EntityControl` action, the receiving federate shall respond to the action using an `SMC_Response` interaction to indicate success or failure to accept or achieve the action.
 
 ```mermaid
 sequenceDiagram
@@ -206,17 +207,18 @@ EntityFederate-&gt;&gt;TaskingFederate:SMC_Response(true/false)
 
 To send a control action to a specific federate, use the `SMC_FederateControl` interaction with a parameter identifying the federate by its name.
 
-If a federate control action is sent to a federate that is not compliant with NETN-SMC, there will be no response, and it will be hard to determine if or when the control action is successfully received.
+If a federate control action is sent to a federate that is not compliant with NETN-SMC, there will be no response and thus it will be hard to determine if or when the control action is successfully received.
 
-Federates publish support actions using the `SMC_Service` object attribute `SupportedActions`. If available, this information shall be used before sending a federate control action to check whether the action is supported.
+Federates publish a list of which actons they support using the `SMC_Service` object attribute `SupportedActions`. If available, this information shall be used before sending a federate control action to check whether the action is supported.
 
 All NETN-SMC-compliant federates must also respond to all federate control actions using the `SMC_Response` interaction, regardless of whether the action is supported.
 
 ## Entity Control Action
 
-To send a control action to a specific simulation entity, use the `SMC_EntityControl` interaction with a parameter identifying the entity by its unique identifier. The federate with the referenced entity's primary modelling responsibility is the receiver and should perform the action.
+To send a control action to a specific simulation entity, use the `SMC_EntityControl` interaction with a parameter identifying the entity by its unique identifier. The federate with the referenced entity's primary modelling responsibility is the receiver and should either perform the action or respond with an `SMC_Response` indicating that it cannot be accepted or performed.
 
-If the federate with the primary responsibility of the referenced entity is not compliant with NETN-SMC, there will be no response, and it will be hard to determine if or when the control action is successfully received. Therefore, supported actions are published using the `BaseEntity` object class attribute. Before sending a `SMC_EntityControl`, use the `BaseEntity` object attribute `SupportedActions` to determine if the referenced entity supports the action.</semantics>
+However, if the federate with the primary responsibility of the referenced entity is not compliant with NETN-SMC, there will be no `SMC_Response` and it will be hard to determine if or when the control action is successfully received. Therefore, supported actions are published using the `BaseEntity` object class attribute. Before sending a `SMC_EntityControl` interaction, use the `BaseEntity` object attribute `SupportedActions` to determine if the referenced entity supports the action.
+</semantics>
         </note>
         <note>
             <label>netn-smc_changelog</label>
