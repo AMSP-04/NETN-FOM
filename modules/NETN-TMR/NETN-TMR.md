@@ -64,7 +64,7 @@ Transfer of primary modelling responsibility can be initiated either implicitly 
 
 ### Attribute-Triggered Transfer
 
-An update of the `AllocatedFederate` attribute triggers the referenced federate to acquire the primary modelling responsibility. E.g., during scenario initialization, a federate may register all objects and then update the `AllocatedFederate` attributes to trigger a change in modelling responsibility.x
+An update of the `AllocatedFederate` attribute triggers the referenced federate to acquire the primary modelling responsibility. E.g., during scenario initialization, a federate may register all objects and then update the `AllocatedFederate` attributes to trigger a change in modelling responsibility.
 
 ``` mermaid
 
