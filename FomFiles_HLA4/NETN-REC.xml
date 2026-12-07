@@ -1,0 +1,1309 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<objectModel xsi:schemaLocation="http://standards.ieee.org/IEEE1516-2025 http://standards.ieee.org/downloads/1516/1516.2-2025/IEEE1516-DIF-2025.xsd" xmlns="http://standards.ieee.org/IEEE1516-2025" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <modelIdentification noteReferences="netn-rec_concepts netn-rec_implementation_notes netn-rec_recorder_management">
+        <name>NETN-REC</name>
+        <type>FOM</type>
+        <version>v0.5</version>
+        <modificationDate>2026-12-05</modificationDate>
+        <securityClassification>Unclassified</securityClassification>
+        <copyright>Copyright © 2026 by NATO/OTAN. All rights reserved.
+This work is licensed under a Creative Commons Attribution-NoDerivatives 4.0 International License.
+
+Above license gives you the right to use and redistribute this FOM Module (XML file and Documentation) in its entirety without modification. You are also allowed to develop your own new FOM Modules (in separate XML files and separate documentation) that build-on/extends this FOM module by reference. You are NOT allowed to modify this FOM Module or its documentation without prior permission by the NATO Modelling and Simulation Group.</copyright>
+        <purpose>Standardized discovery and control of recorder services, recording and replay sessions, persistent session libraries, bookmarks, and session execution.</purpose>
+        <description>The NETN Recording Management (NETN-REC) FOM enables a recorder service to be controlled by a recorder client through standardized federation interactions. The FOM supports the management of recording sessions, bookmarks, and execution control for both recording and replay. The intention is to provide a common interaction model that allows recorder clients, such as simulation management applications, to create and manage sessions, configure what is to be recorded, navigate recording timelines, and control replay in a consistent manner.</description>
+        <useLimitation/>
+        <poc>
+            <pocType>Release authority</pocType>
+            <pocName>NATO Modelling and Simulation Group</pocName>
+            <pocOrg>NATO Science and Technology Organization</pocOrg>
+            <pocEmail>msg@cso.nato.int</pocEmail>
+        </poc>
+        <poc>
+            <pocType>Primary author</pocType>
+            <pocName>MSG-223 Evolving M&amp;S applications and services for compliance with NATO standards for federated simulation</pocName>
+            <pocOrg>NATO Modelling and Simulation Group</pocOrg>
+            <pocEmail>msg@cso.nato.int</pocEmail>
+        </poc>
+        <reference>
+            <type>Dependency</type>
+            <identification>NETN-BASE</identification>
+        </reference>
+        <reference>
+            <type>Dependency</type>
+            <identification>NETN-SMC</identification>
+        </reference>
+        <reference>
+            <type>Dependency</type>
+            <identification>MIM</identification>
+        </reference>
+        <other/>
+        <copyright xmlns="http://standards.ieee.org/IEEE1516-2010"/>
+    </modelIdentification>
+    <objects>
+        <objectClass>
+            <name>HLAobjectRoot</name>
+            <objectClass>
+                <name>SMC_Service</name>
+                <objectClass>
+                    <name>RecorderService</name>
+                    <sharing>PublishSubscribe</sharing>
+                    <semantics>The RecorderService object class defines the attributes of a recorder service. A specific recorder service is identified by an instance of this object class. It is possible that there are multiple recorder services in the same federation execution.
+
+The required SupportedActions attribute is not used. A recorder service shall return an error code in the result message if the requested action is not supported.</semantics>
+                    <attribute>
+                        <name>Profiles</name>
+                        <dataType>RecorderProfileArray</dataType>
+                        <updateType>Static</updateType>
+                        <updateCondition>NA</updateCondition>
+                        <valueRequired>true</valueRequired>
+                        <ownership>NoTransfer</ownership>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Required: List of profiles available for the recorder service</semantics>
+                        <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                    </attribute>
+                </objectClass>
+            </objectClass>
+            <objectClass>
+                <name>Session</name>
+                <sharing>PublishSubscribe</sharing>
+                <semantics>The Session object class defines the attributes of a session. A session is a uniquely identifiable recording or replay context managed by a recorder service, containing the session mode, execution state, associated metadata, simulation data, and bookmarks.
+
+The session mode defines whether the session is used for recording or replay. In RECORD mode the recorder service captures and stores selected simulation data from a federation execution, including object updates, interactions, timing information, and relevant metadata, for later replay or analysis. In REPLAY mode the recorder service replays previously recorded simulation data, using the recorded timeline, object updates, interactions, timing information, and metadata to reproduce an earlier federation execution. A newly created session is initialized in RECORD mode, whereas a session loaded from the session library is initialized in REPLAY mode.
+
+Depending on the session mode, the recorder service shall either publish or subscribe to the object classes and interaction classes indicated in the SessionObjectClasses and SessionInteractionClasses attributes. When these attributes are not provided then the assumption is that the recorder service publishes or subscribes to all classes in the FOM.
+
+The execution state indicates if a recording or replay of data has started, is paused, or has stopped. The execution state of the session is controlled by execution control messages.
+
+To record or replay data (and set bookmarks), the session must be attached to a federation execution. The attached federation execution name is reflected in the AttachedTo attribute.
+
+The bookmarks created for the session are reflected in the Bookmarks attribute. Each bookmark identifies either a point or a range of interest on the session timeline and contains the bookmark identifier, bookmark type, name, description, custom key-value pairs, and timeline position information. A point bookmark contains a single timeline position, whereas a range bookmark contains a start and end position. Bookmarks can be created, edited, and deleted using the Bookmark Management interactions.
+
+The Timescale attribute reflects the current playback speed. A value of 1.0 represents replay at the reference rate, values greater than 1.0 represent accelerated replay, and values between 0.0 and 1.0 represent slower replay. The value is applicable in REPLAY mode and can be modified using the SetTimeScaleRequest interaction.</semantics>
+                <attribute>
+                    <name>Federate</name>
+                    <dataType>FederateName</dataType>
+                    <updateType>Static</updateType>
+                    <updateCondition>NA</updateCondition>
+                    <valueRequired>true</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Required: Name of the federate providing the recorder service that is managing this session.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>SessionName</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <updateType>Conditional</updateType>
+                    <updateCondition>On Change</updateCondition>
+                    <valueRequired>true</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Required: Name of the session.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>CreatedAt</name>
+                    <dataType>EpochTime</dataType>
+                    <updateType>Static</updateType>
+                    <updateCondition>NA</updateCondition>
+                    <valueRequired>true</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Required: Date and time when this session was initially created.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>Description</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <updateType>Conditional</updateType>
+                    <updateCondition>On Change</updateCondition>
+                    <valueRequired>true</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Required: Description of the session.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>SessionMode</name>
+                    <dataType>SessionModeEnum32</dataType>
+                    <updateType>Conditional</updateType>
+                    <updateCondition>On Change</updateCondition>
+                    <valueRequired>true</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Required: Mode of the session, either RECORD or REPLAY.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>ExecutionState</name>
+                    <dataType>ExecutionStateEnum32</dataType>
+                    <updateType>Conditional</updateType>
+                    <updateCondition>On Change</updateCondition>
+                    <valueRequired>true</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Required: The execution state of the session.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>SessionObjectClasses</name>
+                    <dataType>ObjectClassArray</dataType>
+                    <updateType>Static</updateType>
+                    <updateCondition>NA</updateCondition>
+                    <valueRequired>false</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Optional: List of object classes with their attributes that are relevant for the session. If not provided, then all object classes are relevant.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">false</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>SessionInteractionClasses</name>
+                    <dataType>InteractionsArray</dataType>
+                    <updateType>Static</updateType>
+                    <updateCondition>NA</updateCondition>
+                    <valueRequired>false</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Optional: List of interaction classes that are relevant for the session. If not provided, then all interaction classes are relevant.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">false</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>AttachedTo</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <updateType>Conditional</updateType>
+                    <updateCondition>On Change</updateCondition>
+                    <valueRequired>true</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Required: Name of the federation execution to which the session is currently attached, or an empty string if the session is not attached.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>Bookmarks</name>
+                    <dataType>BookmarkArray</dataType>
+                    <updateType>Conditional</updateType>
+                    <updateCondition>On Change</updateCondition>
+                    <valueRequired>true</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Required: List of bookmarks associated with the session.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                </attribute>
+                <attribute>
+                    <name>TimeScale</name>
+                    <dataType>TimeScaleFloat32</dataType>
+                    <updateType>Conditional</updateType>
+                    <updateCondition>On Change</updateCondition>
+                    <valueRequired>true</valueRequired>
+                    <ownership>NoTransfer</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Required: Playback speed multiplier applied when replaying a session.</semantics>
+                    <valueRequired xmlns="http://standards.ieee.org/IEEE1516-2010">true</valueRequired>
+                </attribute>
+            </objectClass>
+        </objectClass>
+    </objects>
+    <interactions>
+        <interactionClass>
+            <name>HLAinteractionRoot</name>
+            <interactionClass>
+                <name>SMC_FederateControl</name>
+                <interactionClass>
+                    <name>SessionManagement</name>
+                    <sharing>Neither</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Session Management provides the ability to manage sessions for recording and replay. This includes managing Session object instances, attaching and detaching sessions to and from federation executions, updating session properties, and loading and saving sessions from and to a session library. Recorder service and session object instances and interactions shall not be recorded and replayed by the recorder service.</semantics>
+                    <interactionClass>
+                        <name>CreateSessionRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to create a new session for recording simulation data. The request specifies the session name and may include a description, the object classes and attributes to record, the interaction classes to record, and a recorder service specific profile identifying additional session configuration settings.
+
+On success, the recorder service shall create a Session object instance with SessionMode set to RECORD and ExecutionState set to NOT_STARTED. Creating a session does not start recording; the session must first be attached to a federation execution, and recording is subsequently initiated using StartRequest.</semantics>
+                        <parameter>
+                            <name>SessionName</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Required: Requested session name.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>Description</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Optional: Session description. Default is no description.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>RecordedObjectClasses</name>
+                            <dataType>ObjectClassArray</dataType>
+                            <semantics>Optional: List of to be recorded object classes with their attributes. Default is to record all relevant object classes.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>RecordedInteractionClasses</name>
+                            <dataType>InteractionsArray</dataType>
+                            <semantics>Optional: List of to be recorded interaction classes. Default is to record all relevant interaction classes.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>Profile</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Optional: Profile to use for this session. A profile is recorder service specific.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>DeleteSessionRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to delete an existing session identified by its SessionId. On success, the corresponding Session object instance shall be deleted.
+
+This operation is distinct from RemoveSessionRequest, which removes a previously saved session from the session library using its SessionName. DeleteSessionRequest addresses the session instance managed by the recorder service rather than the saved library entry.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session to delete.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>LoadSessionRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to load a named, previously saved session from the session library for replay. The SessionName parameter identifies the session using the name under which it was saved, rather than the identifier of an existing Session object instance.
+
+On success, the recorder service shall create a Session object instance with SessionMode set to REPLAY and ExecutionState set to NOT_STARTED. Loading a session does not start replay; the session must first be attached to a federation execution using AttachSessionRequest, and replay is subsequently initiated using StartRequest.</semantics>
+                        <parameter>
+                            <name>SessionName</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Required: Name associated with the session when it was saved.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>SaveSessionRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to save an existing session to the session library for later loading and replay. The SessionId parameter identifies the session to save. The optional SessionName parameter specifies the name under which the session shall be stored; if omitted, the session’s current name shall be used.
+
+On success, the saved session shall be available in the session library and may subsequently be loaded using LoadSessionRequest.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session to save.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>SessionName</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Optional: Name to be associated with the save, for instance a filename. Default is the name of the session.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>RemoveSessionRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to remove a named, previously saved session from the session library. The SessionName parameter identifies the session using the name under which it was saved, rather than the identifier of a Session object instance.
+
+On success, the saved session is no longer available in the session library for subsequent loading and replay. This operation is distinct from DeleteSessionRequest, which deletes a Session object instance managed by the recorder service.</semantics>
+                        <parameter>
+                            <name>SessionName</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Required: Name associated with the session when it was saved.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>QueryAvailableSessionsRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to return the set of sessions currently available in the persistent session library. The request enables a recorder client to discover which previously saved sessions are available before, for example, selecting a session to be loaded for replay. The request does not load a session or create a Session object instance.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>AttachSessionRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to attach an existing session to a federation execution, using a specified federate name. The SessionId parameter identifies the session to attach. The optional FederationName and FederateName parameters specify the target federation execution and the federate name to use, respectively.
+
+On success, the session’s AttachedTo attribute shall reflect the target federation execution, the current timeline position shall be set to zero, and ExecutionState shall be set to NOT_STARTED. Attachment enables recording or replay according to the session’s SessionMode but does not start execution; recording or replay is subsequently initiated using StartRequest.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session to attach.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>FederationName</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Optional: Name of the federation that this session shall be attached to. Default is the federation in which this message is exchanged.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>FederateName</name>
+                            <dataType>FederateName</dataType>
+                            <semantics>Optional: Name of the federate to use. Default is a recorder service provided name.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>DetachSessionRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to detach an existing session from the federation execution to which it is currently attached. The SessionId parameter identifies the session to detach.
+
+On success, the session’s AttachedTo attribute shall be set to an empty string and ExecutionState shall be set to STOPPED. If SessionMode is RECORD, it shall be changed to REPLAY, allowing the recorded data to subsequently be replayed. A detached session cannot record or replay simulation data until it is attached to a federation execution again.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session to detach.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>SetSessionPropertiesRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to modify the metadata of an existing session identified by its SessionId. The request may specify a new session name, a new description, or both. Optional parameters that are omitted shall leave the corresponding properties unchanged.
+
+On success, the supplied properties shall be reflected in the corresponding Session object instance. The outcome is returned in a SetSessionPropertiesResult message, indicating whether the request was successful.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session to modify.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>SessionName</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Optional: New session name. Default is no update.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>Description</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Optional: New session description. Default is no update.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>TrimSessionRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request to the recorder service to remove a time segment from the session. The segment is defined by a start boundary and an end boundary, each expressed either as a timeline position or by reference to a bookmark. At least one boundary shall be provided. If only an end boundary is provided, data from the start of the session through that boundary shall be removed. If only a start boundary is provided, data from that boundary through the end of the session shall be removed. If both boundaries are provided, the segment between the boundaries shall be removed.
+
+When a bookmark is used to define a trim boundary, a point bookmark identifies its single timeline position. For a range bookmark, the boundary used depends on its role in the trim operation: when referenced by StartBookmarkId, the start position of the range bookmark shall define the start boundary; when referenced by EndBookmarkId, the end position of the range bookmark shall define the end boundary. Consequently, specifying the same range bookmark for both StartBookmarkId and EndBookmarkId removes the complete time range identified by that bookmark.
+
+On success, the data before and after the removed segment shall be concatenated. The session timeline shall continue to start at zero, and timeline positions after the removed segment shall be shifted earlier by the duration of the removed segment. In addition, bookmarks shall be updated accordingly. A bookmark located entirely within the removed segment shall be deleted, and a bookmark located entirely after the removed segment shall be shifted earlier by the duration of the removed segment. For a range bookmark that partially overlaps the removed segment, the affected boundary shall be adjusted to the boundary of the remaining timeline so that the bookmark continues to identify the remaining portion of the original range. If no portion of the bookmarked range remains, the bookmark shall be deleted.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session to trim.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>StartPosition</name>
+                            <dataType>TimelinePosition</dataType>
+                            <semantics>Optional: Start boundary of the segment to remove, expressed as an absolute timeline position in nanoseconds. This parameter shall not be provided together with StartBookmarkId.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>EndPosition</name>
+                            <dataType>TimelinePosition</dataType>
+                            <semantics>Optional: End boundary of the segment to remove, expressed as an absolute timeline position in nanoseconds. This parameter shall not be provided together with EndBookmarkId.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>StartBookmarkId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Optional: Identifier of the bookmark whose timeline position defines the start boundary. This parameter shall not be provided together with StartPosition.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>EndBookmarkId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Optional: Identifier of the bookmark whose timeline position defines the end boundary. This parameter shall not be provided together with EndPosition.</semantics>
+                        </parameter>
+                    </interactionClass>
+                </interactionClass>
+                <interactionClass>
+                    <name>BookmarkManagement</name>
+                    <sharing>Neither</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Bookmark Management interactions provide the ability to create, update, delete, and query named points or ranges of interest on the session timeline. A bookmark identifies either a specific timeline position or a time range defined by a start and end position. It may include a human readable name, a description, and a set of client-provided key-value pairs to support later inspection, replay navigation, analysis, or after action review.</semantics>
+                    <interactionClass>
+                        <name>CreateBookmarkRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to create either a point bookmark or a range bookmark in a session. A point bookmark identifies a single timeline position. A range bookmark identifies a time range defined by a start and an end position. If no start position is provided, the current timeline position shall be used. If an end position is provided, it shall be equal to or later than the start position.
+
+Optionally a list of client-provided key-value pairs can be associated with the bookmark. For instance, to associate a bookmark with a certain phase in the simulation execution, with a scenario time, or with a priority level.
+
+On success, the bookmark shall be assigned a unique identifier and the bookmark information in the corresponding Session object instance shall be updated.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>BookmarkName</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Required: Name for the new bookmark.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>Description</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Optional: Bookmark description. Default is no description.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>CustomKeyValues</name>
+                            <dataType>CustomKeyValueArray</dataType>
+                            <semantics>Optional: List of client-provided key-value pairs, both string values. Default is no key-value pairs.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>StartPosition</name>
+                            <dataType>TimelinePosition</dataType>
+                            <semantics>Optional: Start position of the bookmark on the session timeline. For a point bookmark, this is the bookmarked position. Default is the current timeline position.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>EndPosition</name>
+                            <dataType>TimelinePosition</dataType>
+                            <semantics>Optional: End position of a range bookmark on the session timeline. If omitted, a point bookmark shall be created at the start position. The end position shall not precede the start position.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>DeleteBookmarkRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to remove an existing bookmark within the given session. On success, the bookmark is deleted. Also, the Session object instance is updated with respect to the bookmarks.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>BookmarkId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the bookmark to delete.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>UpdateBookmarkRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request to the recorder service to modify an existing point or range bookmark within the given session. The request may update the bookmark's name, description, start position, and end position. On success, the bookmark and the Bookmarks attribute of the corresponding Session object instance shall be updated.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>BookmarkId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Target bookmark identifier.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>BookmarkName</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Optional: New name of the bookmark. Default is no update.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>Description</name>
+                            <dataType>HLAunicodeString</dataType>
+                            <semantics>Optional: New description of the bookmark. Default is no update.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>CustomKeyValues</name>
+                            <dataType>CustomKeyValueArray</dataType>
+                            <semantics>Optional: List of client-provided key-value pairs, both string values. Default is no update.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>StartPosition</name>
+                            <dataType>TimelinePosition</dataType>
+                            <semantics>Optional: New start position of the bookmark on the session timeline. For a point bookmark, this is the bookmarked position. Default is no update.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>EndPosition</name>
+                            <dataType>TimelinePosition</dataType>
+                            <semantics>Optional: New end position of a range bookmark on the session timeline. The end position shall not precede the start position. Default is no update.</semantics>
+                        </parameter>
+                    </interactionClass>
+                </interactionClass>
+                <interactionClass>
+                    <name>ExecutionControl</name>
+                    <sharing>Neither</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Execution Control messages provide the ability to manage the recording and replay of simulation data in a session. These messages manage the execution state of a session and provide mechanisms for navigating and controlling replay timelines. Execution Control messages can only be used if the session is attached to a federation execution.
+
+The execution state diagram defines the valid state transitions of a session. A newly created or loaded session is initially in the NOT_STARTED state. A successful Start request transitions the session to STARTED. From STARTED, a Pause request transitions the session to PAUSED, and a subsequent Resume request transitions the session back to STARTED. A Stop request transitions a session from either NOT_STARTED, STARTED, or PAUSED to STOPPED. When a session operating in RECORD mode is stopped, its session mode changes to REPLAY, allowing the recorded data to subsequently be replayed. The session mode and execution state changes shall be reflected in the Session object instance.
+
+Depending on the selected recorder service profile for the session, the recording or replay of simulation data is either in wall clock time or in logical time.</semantics>
+                    <interactionClass>
+                        <name>StartRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to start the recording or replay of simulation data from the current timeline position for the given session. On success, the execution state shall transition from NOT_STARTED to STARTED.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>PauseRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to pause the recording or replay of simulation data at the current timeline position for the given session. On success, the execution state shall transition from STARTED to PAUSED. In RECORD mode, depending on the configuration of the recorder service, simulation messages may be dropped when PAUSED (e.g. when recording in wall clock time).</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>ResumeRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to resume the recording or replay of simulation data from the current timeline position for the given session. On success, the execution state shall transition from PAUSED to STARTED.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>StopRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to stop the recording or replay of simulation data at the current timeline position for the given session. On success, the execution state shall transition from NOT_STARTED, STARTED, or PAUSED to STOPPED. If the session mode is RECORD then the mode shall be set to REPLAY.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>SetTimeScaleRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to adjust the playback speed multiplier, i.e. how much faster than real-time the simulation data for the given session. Only relevant in REPLAY mode.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>Scale</name>
+                            <dataType>TimeScaleFloat32</dataType>
+                            <semantics>Required: Multiplier for playback rate.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>JumpToTimeRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Request the recorder service to change the current timeline position of a session. This interaction is applicable only in REPLAY mode. The target position may be specified relative to the start of the session timeline, the current timeline position, the end of the session timeline, or a bookmark.
+
+The target timeline position is calculated by adding the specified offset to the selected reference position. For example, an offset of -10 relative to the end position represents “end minus 10,” while a positive or negative offset relative to the current position moves the timeline position forward or backward, respectively. An offset of zero may be used to jump directly to the start, current position, end, or selected bookmark position.
+
+If the calculated target position precedes the start of the session timeline, the target position shall be set to zero. If it exceeds the final timeline position, the target position shall be set to the final timeline position.
+
+On a successful jump to time T, the recorder service shall reconstruct and reflect the complete object state as recorded at T. This includes creating or updating object instances and their recorded attribute values to reflect their state at T. The recorder service shall delete object instances that are present in the federation execution as a result of the replay session but that do not exist in the recorded state at T. After reconstruction, the current timeline position of the session shall be set to T.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>ReferencePosition</name>
+                            <dataType>ReferencePositionEnum32</dataType>
+                            <semantics>Required: Reference from which the target timeline position is calculated. Valid values are START, CURRENT, END, and BOOKMARK.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>Offset</name>
+                            <dataType>TimelineOffset</dataType>
+                            <semantics>Required: Signed offset in nanoseconds relative to the selected reference position. An offset of zero identifies the reference position itself.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>BookmarkId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Optional: Unique identifier of the (point or range) bookmark used as the reference position. This parameter shall be provided when ReferencePosition is BOOKMARK and shall otherwise be omitted.</semantics>
+                        </parameter>
+                        <parameter>
+                            <name>BookmarkBoundary</name>
+                            <dataType>BookmarkBoundaryEnum32</dataType>
+                            <semantics>Optional: Boundary of a range bookmark to use as the reference position, either START or END. The default is START. This parameter is not relevant for a point bookmark.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>QueryTimelinePositionRequest</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Query the recorder service for the current timeline position for the given session.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required: Unique identifier of the session.</semantics>
+                        </parameter>
+                    </interactionClass>
+                </interactionClass>
+            </interactionClass>
+            <interactionClass>
+                <name>SMC_Response</name>
+                <interactionClass>
+                    <name>SessionManagementResponse</name>
+                    <sharing>Neither</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Response to the session management requests.</semantics>
+                    <interactionClass>
+                        <name>CreateSessionResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>The CreateSessionResult is an interaction class that is used as a response from the recorder service to indicate whether a requested new session was created successfully.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required on success, omitted on failure: Created session identifier</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>DeleteSessionResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the DeleteSessionRequest, indicating whether a session has been deleted successfully or not.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>LoadSessionResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the LoadSessionRequest, indicating whether a session has been loaded successfully or not.</semantics>
+                        <parameter>
+                            <name>SessionId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required on success, omitted on failure: Loaded managed session identifier.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>SaveSessionResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the SaveSessionRequest, indicating whether a session has been saved successfully or not.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>RemoveSessionResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the RemoveSessionRequest, indicating whether a session has been removed successfully or not.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>QueryAvailableSessionsResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the QueryAvailableSessionsRequest.</semantics>
+                        <parameter>
+                            <name>SessionData</name>
+                            <dataType>SessionArray</dataType>
+                            <semantics>Required on success, omitted on failure: Data on the available sessions.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>AttachSessionResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the AttachSessionRequest, indicating whether the request was successful or not.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>DetachSessionResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the DetachSessionRequest, indicating whether the request was successful or not.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>SetSessionPropertiesResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the SetSessionPropertiesRequest, indicating whether the request was successful or not.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>TrimSessionResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the TrimSessionRequest, indicating whether a session has been trimmed successfully or not.</semantics>
+                    </interactionClass>
+                </interactionClass>
+                <interactionClass>
+                    <name>BookmarkManagementResponse</name>
+                    <sharing>Neither</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Response to the bookmark management requests.</semantics>
+                    <interactionClass>
+                        <name>CreateBookmarkResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service on the CreateBookmarkRequest, indicating whether the request has been processed successfully or no/t. On success, the response contains the unique identifier that has been generated for the requested bookmark.</semantics>
+                        <parameter>
+                            <name>BookmarkId</name>
+                            <dataType>UUID</dataType>
+                            <semantics>Required on success, omitted on failure: Unique identifier generated for the new bookmark.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>DeleteBookmarkResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the DeleteBookmarkRequest, indicating whether the request has been processed successfully or not.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>UpdateBookmarkResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the UpdateBookmarkRequest, indicating whether the request has been processed successfully or not.</semantics>
+                    </interactionClass>
+                </interactionClass>
+                <interactionClass>
+                    <name>ExecutionControlResponse</name>
+                    <sharing>Neither</sharing>
+                    <transportation>HLAreliable</transportation>
+                    <order>Receive</order>
+                    <semantics>Response to the execution control requests.</semantics>
+                    <interactionClass>
+                        <name>StartResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the StartRequest.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>PauseResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the PauseRequest.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>ResumeResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the ResumeRequest.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>StopResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the StopRequest.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>SetTimeScaleResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the SetTimeScaleRequest.</semantics>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>JumpToTimeResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Response from the recorder service to the JumpToTimeRequest, indicating whether the requested timeline jump and object-state reconstruction were completed successfully.</semantics>
+                        <parameter>
+                            <name>Position</name>
+                            <dataType>TimelinePosition</dataType>
+                            <semantics>Required on success, omitted on failure: Resulting timeline position in nanoseconds.</semantics>
+                        </parameter>
+                    </interactionClass>
+                    <interactionClass>
+                        <name>QueryTimelinePositionResult</name>
+                        <sharing>PublishSubscribe</sharing>
+                        <transportation>HLAreliable</transportation>
+                        <order>Receive</order>
+                        <semantics>Report from the recorder service on the current timeline position.</semantics>
+                        <parameter>
+                            <name>Position</name>
+                            <dataType>TimelinePosition</dataType>
+                            <semantics>Required on success, omitted on failure: Current timeline position in nanoseconds.</semantics>
+                        </parameter>
+                    </interactionClass>
+                </interactionClass>
+            </interactionClass>
+        </interactionClass>
+    </interactions>
+    <dataTypes>
+        <simpleDataTypes>
+            <simpleData>
+                <name>TimeScaleFloat32</name>
+                <representation>HLAfloat32BE</representation>
+                <units>Multiplier</units>
+                <resolution>IEEE 754 single-precision floating-point resolution</resolution>
+                <accuracy>NA</accuracy>
+                <semantics>Playback speed multiplier. 1.0 represents the reference rate, values above 1.0 accelerate, and values strictly between 0.0 and 1.0 slow replay. Applicable in REPLAY mode. No reverse-playback or zero-rate behaviour is defined.</semantics>
+            </simpleData>
+            <simpleData>
+                <name>TimelinePosition</name>
+                <representation>HLAunsignedInteger64BE</representation>
+                <units>Nanoseconds</units>
+                <resolution>1</resolution>
+                <accuracy>perfect</accuracy>
+                <semantics>Non-negative absolute position on a session timeline starting at zero. Not an HLA logical timestamp or wall-clock date.</semantics>
+            </simpleData>
+            <simpleData>
+                <name>TimelineOffset</name>
+                <representation>HLAinteger64BE</representation>
+                <units>Nanoseconds</units>
+                <resolution>1</resolution>
+                <accuracy>perfect</accuracy>
+                <semantics>Nanosecond offset relative to a selected timeline reference. Negative, zero, and positive values are supported.</semantics>
+            </simpleData>
+        </simpleDataTypes>
+        <enumeratedDataTypes>
+            <enumeratedData>
+                <name>ExecutionStateEnum32</name>
+                <representation>HLAinteger32BE</representation>
+                <semantics>Execution state</semantics>
+                <enumerator>
+                    <name>STARTED</name>
+                    <value>0</value>
+                </enumerator>
+                <enumerator>
+                    <name>STOPPED</name>
+                    <value>1</value>
+                </enumerator>
+                <enumerator>
+                    <name>NOT_STARTED</name>
+                    <value>2</value>
+                </enumerator>
+                <enumerator>
+                    <name>PAUSED</name>
+                    <value>3</value>
+                </enumerator>
+            </enumeratedData>
+            <enumeratedData>
+                <name>SessionModeEnum32</name>
+                <representation>HLAinteger32BE</representation>
+                <semantics>Session mode. New sessions use RECORD; loaded sessions use REPLAY. Stopping or detaching a RECORD session changes it to REPLAY.</semantics>
+                <enumerator>
+                    <name>RECORD</name>
+                    <value>0</value>
+                </enumerator>
+                <enumerator>
+                    <name>REPLAY</name>
+                    <value>1</value>
+                </enumerator>
+            </enumeratedData>
+            <enumeratedData>
+                <name>BookmarkTypeEnum32</name>
+                <representation>HLAinteger32BE</representation>
+                <semantics>Bookmark type: one timeline position or a start/end range.</semantics>
+                <enumerator>
+                    <name>POINT</name>
+                    <value>0</value>
+                </enumerator>
+                <enumerator>
+                    <name>RANGE</name>
+                    <value>1</value>
+                </enumerator>
+            </enumeratedData>
+            <enumeratedData>
+                <name>ReferencePositionEnum32</name>
+                <representation>HLAinteger32BE</representation>
+                <semantics>Reference used with a signed offset for a replay timeline jump.</semantics>
+                <enumerator>
+                    <name>START</name>
+                    <value>0</value>
+                </enumerator>
+                <enumerator>
+                    <name>CURRENT</name>
+                    <value>1</value>
+                </enumerator>
+                <enumerator>
+                    <name>END</name>
+                    <value>2</value>
+                </enumerator>
+                <enumerator>
+                    <name>BOOKMARK</name>
+                    <value>3</value>
+                </enumerator>
+            </enumeratedData>
+            <enumeratedData>
+                <name>BookmarkBoundaryEnum32</name>
+                <representation>HLAinteger32BE</representation>
+                <semantics>Range bookmark boundary used as a jump reference; default START. Not relevant for point bookmarks.</semantics>
+                <enumerator>
+                    <name>START</name>
+                    <value>0</value>
+                </enumerator>
+                <enumerator>
+                    <name>END</name>
+                    <value>1</value>
+                </enumerator>
+            </enumeratedData>
+        </enumeratedDataTypes>
+        <arrayDataTypes>
+            <arrayData>
+                <name>RecorderProfileArray</name>
+                <dataType>HLAunicodeString</dataType>
+                <cardinality>Dynamic</cardinality>
+                <encoding>HLAvariableArray</encoding>
+                <semantics>Available service-specific profile names.</semantics>
+            </arrayData>
+            <arrayData>
+                <name>BookmarkArray</name>
+                <dataType>BookmarkRecord</dataType>
+                <cardinality>Dynamic</cardinality>
+                <encoding>HLAvariableArray</encoding>
+                <semantics>Complete session bookmark list. Empty means no bookmarks.</semantics>
+            </arrayData>
+            <arrayData>
+                <name>SessionArray</name>
+                <dataType>SessionRecord</dataType>
+                <cardinality>Dynamic</cardinality>
+                <encoding>HLAvariableArray</encoding>
+                <semantics>Saved library sessions. Empty means no saved sessions.</semantics>
+            </arrayData>
+            <arrayData>
+                <name>ObjectClassArray</name>
+                <dataType>ObjectRecord</dataType>
+                <cardinality>Dynamic</cardinality>
+                <encoding>HLAvariableArray</encoding>
+                <semantics>Selected object classes and attributes. Recording-management objects are always excluded.</semantics>
+            </arrayData>
+            <arrayData>
+                <name>AttributeArray</name>
+                <dataType>HLAunicodeString</dataType>
+                <cardinality>Dynamic</cardinality>
+                <encoding>HLAvariableArray</encoding>
+                <semantics>Selected attribute names for the associated object class.</semantics>
+            </arrayData>
+            <arrayData>
+                <name>InteractionsArray</name>
+                <dataType>HLAunicodeString</dataType>
+                <cardinality>Dynamic</cardinality>
+                <encoding>HLAvariableArray</encoding>
+                <semantics>Relevant fully qualified interaction class names. Recording-management interactions are always excluded.</semantics>
+            </arrayData>
+            <arrayData>
+                <name>CustomKeyValueArray</name>
+                <dataType>CustomKeyValueRecord</dataType>
+                <cardinality>Dynamic</cardinality>
+                <encoding>HLAvariableArray</encoding>
+                <semantics>Client-provided bookmark metadata pairs with string keys and values.</semantics>
+            </arrayData>
+        </arrayDataTypes>
+        <fixedRecordDataTypes>
+            <fixedRecordData>
+                <name>BookmarkRecord</name>
+                <encoding>HLAfixedRecord</encoding>
+                <semantics>A session bookmark. Its BookmarkType discriminant selects exactly one alternative: POINT contains a BookmarkPointRecord; RANGE contains a BookmarkRangeRecord.</semantics>
+                <field>
+                    <name>BookmarkId</name>
+                    <dataType>UUID</dataType>
+                    <semantics>Unique bookmark identifier.</semantics>
+                </field>
+                <field>
+                    <name>BookmarkName</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <semantics>Human-readable name.</semantics>
+                </field>
+                <field>
+                    <name>Description</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <semantics>Description.</semantics>
+                </field>
+                <field>
+                    <name>CustomKeyValues</name>
+                    <dataType>CustomKeyValueArray</dataType>
+                    <semantics>Client-provided string key-value metadata.</semantics>
+                </field>
+                <field>
+                    <name>TimelinePositions</name>
+                    <dataType>BookmarkTypeVariant</dataType>
+                    <semantics>BookmarkTypeVariant selecting either Point (BookmarkPointRecord) for POINT or Range (BookmarkRangeRecord) for RANGE.</semantics>
+                </field>
+            </fixedRecordData>
+            <fixedRecordData>
+                <name>BookmarkPointRecord</name>
+                <encoding>HLAfixedRecord</encoding>
+                <semantics>Single timeline position of interest.</semantics>
+                <field>
+                    <name>StartPosition</name>
+                    <dataType>TimelinePosition</dataType>
+                    <semantics>Single bookmarked position in nanoseconds from timeline zero.</semantics>
+                </field>
+            </fixedRecordData>
+            <fixedRecordData>
+                <name>BookmarkRangeRecord</name>
+                <encoding>HLAfixedRecord</encoding>
+                <semantics>Timeline range of interest. EndPosition shall be later or equal to StartPosition.</semantics>
+                <field>
+                    <name>StartPosition</name>
+                    <dataType>TimelinePosition</dataType>
+                    <semantics>Start position in nanoseconds from timeline zero.</semantics>
+                </field>
+                <field>
+                    <name>EndPosition</name>
+                    <dataType>TimelinePosition</dataType>
+                    <semantics>End position in nanoseconds, not earlier than StartPosition.</semantics>
+                </field>
+            </fixedRecordData>
+            <fixedRecordData>
+                <name>CustomKeyValueRecord</name>
+                <encoding>HLAfixedRecord</encoding>
+                <semantics>Client-provided bookmark metadata pair. Both key and value are strings; interpretation is client specific.</semantics>
+                <field>
+                    <name>Key</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <semantics>Metadata key.</semantics>
+                </field>
+                <field>
+                    <name>Value</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <semantics>Metadata value.</semantics>
+                </field>
+            </fixedRecordData>
+            <fixedRecordData>
+                <name>SessionRecord</name>
+                <encoding>HLAfixedRecord</encoding>
+                <semantics>Saved library session metadata.</semantics>
+                <field>
+                    <name>SessionName</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <semantics>Saved name.</semantics>
+                </field>
+                <field>
+                    <name>Description</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <semantics>Saved session description.</semantics>
+                </field>
+                <field>
+                    <name>CreatedAt</name>
+                    <dataType>EpochTime</dataType>
+                    <semantics>Date and time when this session was initially created.</semantics>
+                </field>
+            </fixedRecordData>
+            <fixedRecordData>
+                <name>ObjectRecord</name>
+                <encoding>HLAfixedRecord</encoding>
+                <semantics>Object class and attribute selection for recording subscriptions.</semantics>
+                <field>
+                    <name>QualifiedObjectName</name>
+                    <dataType>HLAunicodeString</dataType>
+                    <semantics>Fully qualified object class name.</semantics>
+                </field>
+                <field>
+                    <name>AttributeNames</name>
+                    <dataType>AttributeArray</dataType>
+                    <semantics>Attribute names selected for this class.</semantics>
+                </field>
+            </fixedRecordData>
+        </fixedRecordDataTypes>
+        <variantRecordDataTypes>
+            <variantRecordData>
+                <name>BookmarkTypeVariant</name>
+                <discriminant>BookmarkType</discriminant>
+                <dataType>BookmarkTypeEnum32</dataType>
+                <alternative>
+                    <enumerator>POINT</enumerator>
+                    <name>Point</name>
+                    <dataType>BookmarkPointRecord</dataType>
+                    <semantics>Single bookmarked timeline position in nanoseconds.</semantics>
+                </alternative>
+                <alternative>
+                    <enumerator>RANGE</enumerator>
+                    <name>Range</name>
+                    <dataType>BookmarkRangeRecord</dataType>
+                    <semantics>Start and end positions of the bookmarked range in nanoseconds.</semantics>
+                </alternative>
+                <encoding>HLAvariantRecord</encoding>
+                <semantics>Bookmark type variant used to either select a Point or Range bookmark.</semantics>
+            </variantRecordData>
+        </variantRecordDataTypes>
+    </dataTypes>
+    <notes>
+        <note>
+            <label>netn-rec_concepts</label>
+            <semantics>## Concepts
+
+This section defines the main concepts used in the NETN-REC FOM.
+
+| Concept | Definition |
+|---|---|
+| Bookmark | A named point or range of interest on the session timeline. A point bookmark identifies a single timeline position; a range bookmark identifies a time interval defined by start and end positions. |
+| Current timeline position | The current position on the session timeline, expressed in nanoseconds from its start. In record mode, it identifies the most recently recorded point. In replay mode, it identifies the position from which replay shall take place. |
+| Execution state | The execution state of the session, indicating whether recording or replay is NOT_STARTED, STARTED, PAUSED, or STOPPED. |
+| Profile | A named set of recorder-service configuration settings governing recording and/or replay behaviour. Profiles are service-specific and may specify object and interaction classes to record or replay, and time-management policy, such as the use of logical time. |
+| Recorder service | A standardized service for capturing and storing selected federation data during execution, maintaining recording sessions and associated metadata, and supporting controlled replay and navigation of recorded simulation timelines. |
+| Session | A uniquely identifiable recording context containing recorded simulation data, associated metadata, bookmarks, and execution state required for recording or replay. |
+| Session library | A persistent collection of recorded sessions maintained by a recorder service. Sessions may be saved for later use, loaded to create a session for replay, removed, and queried for availability. Organization and physical storage are implementation-specific. |
+| Session mode | The operational mode of a session: RECORD to capture data, or REPLAY to reproduce previously recorded data. |
+| Session timeline | The ordered time axis of a session, starting at zero and expressed in nanoseconds. |
+| Timeline position | Any time position on the session timeline, expressed in nanoseconds from its start. |
+| Timescale | A playback speed multiplier controlling how quickly the session timeline progresses. A value of 1.0 represents replay at the reference rate. |</semantics>
+        </note>
+        <note>
+            <label>netn-rec_implementation_notes</label>
+            <semantics>## Recorder Service Implementation Notes
+
+This section provides informative guidance for implementing a recorder service that conforms to the NETN REC FOM. The FOM defines the externally observable information and behaviour of a recorder service but does not prescribe its internal architecture, storage format, or implementation technology.
+
+### General requirements
+
+1. The recorder service shall have access to all relevant FOM modules required to join federation executions for recording and replay.
+2. The recorder service shall maintain the simulation data, metadata, and timing information required to provide the recording and replay functionality defined by this FOM, including the information needed to establish positions on the session timeline.
+3. The recorder service shall not record and replay RecorderService and Session object instances and shall not record and replay any of the session management, bookmark management, and execution control interactions. Nothing related to the recording management traffic shall be captured as part of the simulation recording.
+4. The recorder service shall ensure that operations comply with the session mode and execution state defined by this FOM. For example, timeline navigation is only applicable to a session operating in REPLAY mode.
+5. The recorder service shall ensure that operations that modify a session, such as trimming, shall preserve the specified timeline and bookmark semantics, including any required adjustment or removal of affected bookmarks.
+6. The recorder service shall report unsupported operations through the corresponding result interaction using an appropriate error status.
+
+### Recording
+
+A recorder service shall capture the simulation data necessary to support the recording session. This includes the selected object updates and interactions together with the timing and metadata required to reproduce the recording during replay. The internal representation of this information is implementation specific. The recorder service should maintain sufficient information to relate recorded events and object states to positions on the session timeline.
+
+### Time management
+
+Recording and replay may use either wall clock time or HLA logical time, as defined by the selected recorder service profile.
+
+When using wall clock time, the recorder service may drop messages when the session is paused while recording.
+
+When using logical time, the session may function as a time constrained HLA federate while recording and as a time regulating federate while replaying. During recording, the logical timestamp of each message shall be stored with the message in order to enable a later replay with the original timestamps. The original timestamps may be shifted in time to align with the current logical time in the federation execution.
+
+### Replay
+
+During replay, recorded object updates and interactions shall be reproduced according to the session configuration and current timeline position.
+
+When the current timeline position is changed using JumpToTimeRequest, the recorder service shall reconstruct the complete object state at the resulting position. This includes creating or updating object instances and deleting object instances introduced by the replay session that do not exist in the recorded state at that position.
+
+The method used to reconstruct the state is implementation specific. For example, an implementation may choose to internally use checkpoints, state snapshots, event reconstruction, or a combination of these techniques.
+
+### Session library
+
+The session library provides persistent storage of sessions independently of Session object instances. Sessions can be saved, loaded, queried, and removed through the corresponding Session Management interactions. The organization and physical storage of the session library are implementation specific.
+
+### Performance and scalability
+
+The FOM does not prescribe how recorded data is indexed, buffered, cached, or physically stored. An implementation may therefore optimize these aspects according to its expected recording volume, replay requirements, and deployment environment. Likewise, mechanisms such as timeline indexes, state snapshots, or checkpoints may be used to improve navigation and state reconstruction performance.
+
+### Multiple sessions
+
+A recorder service may manage multiple Session object instances. An implementation that supports concurrent sessions should keep the state, timeline, bookmarks, configuration, and recorded data belonging to each session logically separated.
+
+Resource limitations and the number of sessions that can be simultaneously recorded or replayed are implementation specific. Requests that cannot be performed should be reported through the standardized message result mechanism.
+
+### Implementation specific configuration
+
+Recorder service specific behaviour should, where appropriate, be represented through profiles. A profile identifies a configuration that affects recording and replay, such as the object and interaction classes concerned, and the use of HLA time management services. This allows recorder implementations to provide different capabilities and configurations without introducing implementation specific variants of the standardized FOM interactions.
+
+### Interoperability
+
+Recorder clients should only rely on information and behaviour exposed through the NETN Recording Management FOM. Recorder clients should not require and use knowledge of the recorder service's internal storage representation, database structure, file format, indexing strategy, or state reconstruction mechanism.
+
+## Use case examples
+
+This section provides use case examples of different setups, providing context for various configurations.
+
+### Single Recorder use case
+
+This use case involves a single recorder federate. This federate provides the sole recorder service in the federation. A single RecorderService object instance is created within the federation execution. Federates can control the recorder service by sending relevant interactions within the federation execution. For example, creating a new recording session at the start of the exercise and saving the result when done.
+
+### Three Recorders use case
+
+Three recorder federates are present within the federation where each provides a recorder service. And hence three RecorderService object instances are created within the federation execution. Federates can control the recorder services by sending interactions to the relevant federate using the Federate SMC_FederateControl parameter. Since there are three recorder federates within this federation execution, each recorder federate may have a different recording profile. The NETN REC FOM allows these recorder services to be controlled independently, enabling more complex recording configurations. For example, it may be desirable to geographically spread the recorder federates, where each federate can be configured to only record certain activity that occurs within its assigned region of the federation execution.
+
+### Monte Carlo use case
+
+A federation could be used to perform a Monte Carlo simulation. In this scenario, a large number of simulation runs are performed, where a single recorder service can be used to capture the results. A specific session may be created for each simulation run or a batch of runs, enabling the results to be managed and saved independently per run or batch of runs. A simulation execution control application that oversees the runs and manages the state transitions between runs, can create, control, and save sessions as needed.
+
+### Session interaction scenarios
+
+#### Record and save
+
+This scenario describes how a recorder client creates a recording session, attaches it to a federation execution, and starts recording simulation data. When recording is stopped, the session enters the STOPPED state, and its mode changes from RECORD to REPLAY. The client then saves the session to the session library for later use and deletes the Session object instance from the recorder service. The saved recording remains available in the session library for subsequent loading and replay.
+
+1. CreateSession
+2. AttachSession to federation execution
+3. Start recording
+4. Wait for some time
+5. Stop recording
+6. SaveSession to library
+7. DeleteSession from recorder service
+
+#### Load and replay
+
+This scenario describes how a recorder client loads a previously saved session from the session library and replays its recorded simulation data. On successful loading, the recorder service creates a Session object instance with its mode set to REPLAY and its execution state set to NOT_STARTED. The client then attaches the session to the target federation execution, setting the current timeline position to zero. Finally, the client issues a Start command, transitioning the session to STARTED and initiating replay from the current timeline position.
+
+1. QueryAvailableSessions in library
+2. LoadSession from library
+3. AttachSession to federation execution
+4. Start replay
+
+#### Concurrent recording and replay in multiple sessions
+
+This scenario illustrates how a recorder service can manage multiple sessions concurrently, with each session maintaining its own mode, execution state, timeline, configuration, bookmarks, and recorded data. Sessions may be attached to different federation executions and may independently operate in RECORD or REPLAY mode. This enables, for example, one session to record simulation data while another session replays previously recorded data.
+
+1. CreateSession 1
+2. CreateSession 2
+3. AttachSession 1 to federation execution A
+4. Start recording in session 1
+5. AttachSession 2 to federation execution B
+6. Start recording in session 2
+7. Wait for some time
+8. Stop recording in session 1
+9. SaveSession 1 in library
+10. DeleteSession 1
+11. LoadSession 3 from library
+12. AttachSession 3 to federation execution C
+13. Start replay in session 3
+14. Wait for some time
+15. Stop replay in session 3
+16. DeleteSession 2
+17. DeleteSession 3</semantics>
+        </note>
+        <note>
+            <label>netn-rec_recorder_management</label>
+            <semantics>## Recorder Management
+
+Recorder Management defines how recorder services are represented and discovered within a federation execution. It provides information on the available profiles. This enables recorder clients, such as simulation management applications, to monitor available recorder services and address subsequent session, bookmark, and execution control messages to the appropriate recorder service.</semantics>
+        </note>
+    </notes>
+</objectModel>
