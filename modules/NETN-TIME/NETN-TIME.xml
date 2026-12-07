@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.ieee.org/IEEE1516-2010 http://standards.ieee.org/downloads/1516/1516.2-2010/IEEE1516-DIF-2010.xsd">
+    <modelIdentification>
+        <name>NETN-TIME</name>
+        <type>FOM</type>
+        <version>1.0</version>
+        <modificationDate>2026-04-19</modificationDate>
+        <securityClassification>Unclassified</securityClassification>
+        <purpose>The purpose of the NETN-TIME FOM module provide a standard way of defining time in the simulation</purpose>
+        <applicationDomain>Training, analysis</applicationDomain>
+        <description>NATO Education and Training Network (NETN) Time  (TIME ) Module defines a mechanism for representing and distributing simulation time across an HLA federation using a single shared object instance. This object, SimulatedTime, is intended to exist as a singleton and provides the authoritative reference from which all federates derive the current time in the simulated world. Rather than continuously publishing time updates, the model distributes a reference state that allows each federate to independently compute simulation time using its local wall clock.</description>
+        <useLimitation></useLimitation>
+        <useHistory>v1.0.0 - Developed by MSG-163 for NETN-FOM v3.0</useHistory>
+        <poc>
+            <pocType>Release authority</pocType>
+            <pocName>NATO Modelling and Simulation Group</pocName>
+            <pocOrg>NATO Science and Technology Organization</pocOrg>
+            <pocEmail>msg@cso.nato.int</pocEmail>
+        </poc>
+        <poc>
+            <pocType>Primary author</pocType>
+            <pocName>Jim Kogler</pocName>
+            <pocOrg>MAK Technologies</pocOrg>
+            <pocEmail>jkogler@mak.com</pocEmail>
+        </poc>
+        <reference>
+            <type>Dependency</type>
+            <identification>NETN-BASE</identification>
+        </reference>
+        <other>Copyright © 2020 by NATO/OTAN. All rights reserved.
+This work is licensed under a Creative Commons Attribution-NoDerivatives 4.0 International License.</other>
+        <glyph type="png" height="48" width="48" alt="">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</glyph>
+    </modelIdentification>
+    <objects>
+        <objectClass>
+            <name>HLAobjectRoot</name>
+            <sharing>Neither</sharing>
+            <semantics>The root of the object class hierarchy.</semantics>
+            <objectClass>
+                <name>SimulatedTime</name>
+                <sharing>PublishSubscribe</sharing>
+                <semantics>A singleton object instance of this class in a federation is used to represent data to calculate the current time in the simulated world.</semantics>
+                <attribute>
+                    <name>SimulatedTimeData</name>
+                    <dataType>SimulatedTimeDataStruct</dataType>
+                    <updateType>Conditional</updateType>
+                    <updateCondition>OnChange</updateCondition>
+                    <ownership>DivestAcquire</ownership>
+                    <sharing>PublishSubscribe</sharing>
+                    <transportation>HLAbestEffort</transportation>
+                    <order>Receive</order>
+                    <semantics>Time and date related data used to calculate simulation time using dead-reckoning. This attribute is only updated at start, on request, or when changing time ScalingFactor. By using the current real world time and a small amount of math, the current time in the simulation can be calculated.</semantics>
+                </attribute>
+            </objectClass>
+        </objectClass>
+    </objects>
+    <dataTypes>
+        <fixedRecordDataTypes>
+            <fixedRecordData>
+                <name>SimulatedTimeDataStruct</name>
+                <encoding>HLAfixedRecord</encoding>
+                <semantics>This structure contains the data needed to compute the simulated time. Updates are only needed when the ScalingFactor, ClockState changes, or any other change in scenario time. By using the RealWorldTime, which indicates when everything in this structure is valid, and the current time on the local clock and multiplying by the scaling factor, the user can dead reckon time to compute the current SimulationElapsedTime and SimulationScenarioWallClock time after an update. The user can either use the RealWorldTime directly, or assuming the transport delay is low.</semantics>
+                <field>
+                    <name>RealWorldTime</name>
+                    <dataType>EpochTime</dataType>
+                    <semantics>The date and time in the real world (ZULU) when the data in this structure was valid.</semantics>
+                </field>
+                <field>
+                    <name>SimulatedTime</name>
+                    <dataType>EpochTime</dataType>
+                    <semantics>The date and time in the simulation (ZULU) at the RealWorldTime in this structure.</semantics>
+                </field>
+                <field>
+                    <name>ScalingFactor</name>
+                    <dataType>Float32</dataType>
+                    <semantics>Multiplier for time advancement where 1.0 is realtime advancement. To compute the current simulated time, and  elapsed simulation time, multiply the change in real world time by this scaling factor and add. A scaling factor of 0.0 will represent a paused simulation.</semantics>
+                </field>
+                <field>
+                    <name>ElapsedSimulationTime</name>
+                    <dataType>UnsignedInteger64</dataType>
+                    <semantics>Number of microseconds of simulation time completed  in this scenario at RealWorldTime.</semantics>
+                </field>
+            </fixedRecordData>
+        </fixedRecordDataTypes>
+    </dataTypes>
+</objectModel>
